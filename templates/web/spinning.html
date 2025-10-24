@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber-Elegance Random Number Wheel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- Base & Reset --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* --- Color Variables (New Cyberpunk Palette) --- */
+        :root {
+            --color-bg-dark: #1e1e3f;          /* Deep Indigo Background */
+            --color-bg-light: #2c2c54;         /* Lighter Panel Background */
+            --color-primary-blue: #38bdf8;     /* Bright Cyan/Blue */
+            --color-secondary-purple: #c084fc; /* Vibrant Purple/Magenta */
+            --color-highlight-green: #2dd4bf;  /* Neon Teal/Green */
+            --color-text-light: #e0e7ff;       /* Off-White Text */
+            --color-shadow-primary: rgba(56, 189, 248, 0.4);
+            --color-shadow-secondary: rgba(192, 132, 252, 0.4);
+            --color-shadow-highlight: rgba(45, 212, 191, 0.7);
+        }
+
+        /* --- General Body/Layout --- */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, var(--color-bg-dark) 0%, #0f0f29 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--color-text-light);
+            padding: 24px;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239C92AC' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm10 8h2v4h4v2h-4v4h-2v-4h-4v-2h4v-4zM20 34h-4v4H8v2h4v4h4v-4h4v-2h-4zM30 4v4h2v4h4v2h-4v4h-2v-4h-4v-2h4V8h2V4z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: -1;
+        }
+
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            max-width: 1400px;
+            width: 100%;
+            transition: all 0.5s ease-in-out; /* For container layout shift */
+        }
+
+        /* --- Settings Panel --- */
+        .settings {
+            background: rgba(44, 44, 84, 0.4); /* Use lighter base with alpha */
+            backdrop-filter: blur(30px); /* Increased blur for glass effect */
+            padding: 40px;
+            border-radius: 20px; /* Slightly rounder */
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            border: 2px solid rgba(56, 189, 248, 0.2); /* Subtle colored border (using primary-blue directly) */
+            transition: all 0.5s ease-in-out;
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        /* NEW: Class to hide the settings panel gracefully */
+        .hidden-settings {
+            opacity: 0;
+            max-width: 0; /* Collapse width */
+            padding: 0; /* Remove padding */
+            transform: scale(0.9);
+            margin: 0;
+            border: none;
+            pointer-events: none;
+        }
+        
+        .settings h1 {
+            font-size: 2.2rem;
+            margin-bottom: 32px;
+            letter-spacing: 0.05em; /* Wider spacing */
+            text-align: center;
+            background: linear-gradient(to right, var(--color-primary-blue), var(--color-secondary-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            /* Neon Glow on Header */
+            text-shadow: 0 0 8px var(--color-shadow-primary);
+        }
+
+        /* --- Quick Range Buttons --- */
+        .quick-ranges {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .quick-ranges button {
+            background: linear-gradient(45deg, var(--color-primary-blue), #2563eb);
+            color: var(--color-text-light);
+            border: none;
+            padding: 12px 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 15px var(--color-shadow-primary);
+        }
+
+        .quick-ranges button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .quick-ranges button:hover::before {
+            left: 100%;
+        }
+
+        .quick-ranges button:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 8px 25px var(--color-shadow-primary), 0 0 15px var(--color-primary-blue);
+        }
+        
+        .quick-ranges button:active {
+            transform: translateY(-1px) scale(0.98);
+            box-shadow: 0 2px 10px var(--color-shadow-primary);
+        }
+
+        .quick-ranges button:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.4);
+        }
+
+        /* --- Inputs and Labels --- */
+        .settings label {
+            display: block;
+            margin-bottom: 24px;
+            font-weight: 500;
+            color: var(--color-text-light);
+            font-size: 1rem;
+            letter-spacing: 0.05em;
+        }
+
+        .settings input, .settings select, .settings textarea {
+            width: 100%;
+            padding: 14px; /* Slightly larger input */
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 12px;
+            margin-top: 8px;
+            font-size: 1rem;
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--color-text-light);
+            transition: all 0.3s ease;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.6); /* Deeper inset shadow */
+            resize: vertical;
+        }
+        
+        /* FIX: Ensure select backgrounds work with new color scheme */
+        #parity, #animation {
+            background-color: var(--color-bg-light); /* Use a solid color for best dropdown visibility */
+            color: var(--color-text-light);
+        }
+
+        .settings input:focus, .settings select:focus, .settings textarea:focus {
+            outline: none;
+            border-color: var(--color-primary-blue);
+            /* Layered Focus Glow */
+            box-shadow: 
+                0 0 0 4px rgba(56, 189, 248, 0.3),
+                inset 0 2px 8px rgba(0, 0, 0, 0.6);
+        }
+
+        .settings input::placeholder, .settings textarea::placeholder {
+            color: #94a3b8;
+        }
+
+        /* --- Update Button --- */
+        #update {
+            background: linear-gradient(90deg, var(--color-secondary-purple), var(--color-primary-blue));
+            color: var(--color-text-light);
+            border: none;
+            padding: 18px;
+            width: 100%;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.15rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 30px var(--color-shadow-secondary);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--color-secondary-purple);
+        }
+
+        #update::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        #update:hover::before {
+            left: 100%;
+        }
+
+        #update:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 36px var(--color-shadow-secondary), 0 0 20px var(--color-secondary-purple);
+        }
+
+        #update:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px var(--color-shadow-secondary);
+        }
+        
+        #update:active {
+             transform: scale(0.98);
+             box-shadow: 0 4px 15px var(--color-shadow-secondary);
+        }
+
+
+        /* --- Wheel Container & Wheel --- */
+        .wheel-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .wheel-container::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: -20px;
+            bottom: -20px;
+            /* background: linear-gradient(45deg, transparent 30%, rgba(56, 189, 248, 0.1) 50%, transparent 70%); */
+            border-radius: 50px;
+            z-index: -1;
+            /* animation: rotateGlow 10s linear infinite; */
+            pointer-events: none;
+        }
+
+        @keyframes rotateGlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .wheel {
+            background: rgba(44, 44, 84, 0.4);
+            backdrop-filter: blur(30px);
+            padding: 40px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 480px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4), 0 0 50px rgba(56, 189, 248, 0.2);
+            border: 2px solid rgba(192, 132, 252, 0.2);
+            position: relative;
+            overflow: hidden;
+            margin-top: 90px;
+        }
+
+        .wheel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            transition: left 0.5s;
+        }
+
+        .wheel:hover::before {
+            left: 100%;
+        }
+
+        .wheel h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-bottom: 32px;
+            letter-spacing: 0.05em;
+            background: linear-gradient(to right, var(--color-primary-blue), var(--color-secondary-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 8px var(--color-shadow-primary);
+            position: relative;
+            z-index: 2;
+        }
+
+        .reel-container {
+            height: 360px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 16px;
+            margin-bottom: 32px;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5), 0 0 5px rgba(255, 255, 255, 0.1), 0 0 30px rgba(45, 212, 191, 0.3);
+            border: 2px solid rgba(45, 212, 191, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            scrollbar-width: none; /* Firefox */
+            transition: all 0.3s ease;
+        }
+
+        .reel-container:hover {
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5), 0 0 5px rgba(255, 255, 255, 0.1), 0 0 40px rgba(45, 212, 191, 0.5);
+        }
+        
+        .reel-container::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
+
+        /* Fading Masks FIX: Use the background dark color variable */
+        .reel-container::before, .reel-container::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 50px; /* Reduced height of the fade */
+            z-index: 2; /* Increased z-index */
+            pointer-events: none;
+        }
+
+        .reel-container::before {
+            top: 0;
+            background: linear-gradient(to bottom, var(--color-bg-dark) 0%, transparent 100%);
+        }
+
+        .reel-container::after {
+            bottom: 0;
+            background: linear-gradient(to top, var(--color-bg-dark) 0%, transparent 100%);
+        }
+
+        .reel {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            transition: transform 0s;
+        }
+
+        .slot {
+            height: 72px;
+            line-height: 72px;
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-text-light);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .slot.highlighted {
+            background: linear-gradient(90deg, var(--color-highlight-green), #14b8a6);
+            color: #000;
+            box-shadow: 0 0 25px var(--color-shadow-highlight), 0 0 40px rgba(45, 212, 191, 0.6);
+            transform: scale(1.05);
+            z-index: 1;
+            position: relative;
+            border-radius: 10px;
+            animation: highlightPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes highlightPulse {
+            0%, 100% { 
+                box-shadow: 0 0 25px var(--color-shadow-highlight), 0 0 40px rgba(45, 212, 191, 0.6); 
+                transform: scale(1.05);
+            }
+            50% { 
+                box-shadow: 0 0 40px var(--color-shadow-highlight), 0 0 60px rgba(45, 212, 191, 0.8); 
+                transform: scale(1.08);
+            }
+        }
+
+        .wheel-circle {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 0deg,
+                var(--color-primary-blue) 0% 10%,
+                var(--color-secondary-purple) 10% 20%,
+                var(--color-primary-blue) 20% 30%,
+                var(--color-secondary-purple) 30% 40%,
+                var(--color-primary-blue) 40% 50%,
+                var(--color-secondary-purple) 50% 60%,
+                var(--color-primary-blue) 60% 70%,
+                var(--color-secondary-purple) 70% 80%,
+                var(--color-primary-blue) 80% 90%,
+                var(--color-secondary-purple) 90% 100%
+            );
+            position: relative;
+            transition: transform 0s;
+            display: none;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5), 0 0 50px rgba(192, 132, 252, 0.3);
+        }
+
+        .wheel-number {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--color-text-light);
+            transform-origin: center;
+            top: 50%;
+            left: 50%;
+            margin-top: -15px;
+            margin-left: -15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.4);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .wheel-number.highlighted {
+            background: var(--color-highlight-green);
+            color: #000;
+            font-weight: 700;
+            z-index: 1;
+            box-shadow: 0 0 15px var(--color-shadow-highlight), 0 0 5px #000, 0 0 30px rgba(45, 212, 191, 0.7);
+            transform: scale(1.2);
+            animation: highlightPulse 1.5s ease-in-out infinite;
+        }
+
+        .pointer {
+            display: none;
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-bottom: 24px solid var(--color-highlight-green);
+            z-index: 3;
+            filter: drop-shadow(0 0 8px var(--color-highlight-green));
+            animation: pointerGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes pointerGlow {
+            from { filter: drop-shadow(0 0 8px var(--color-highlight-green)); }
+            to { filter: drop-shadow(0 0 15px var(--color-highlight-green)); }
+        }
+
+        .selection-indicator {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 92%;
+            height: 80px;
+            border: 3px solid var(--color-highlight-green);
+            border-radius: 12px;
+            z-index: 3;
+            pointer-events: none;
+            background: rgba(45, 212, 191, 0.15);
+            box-shadow: 0 0 20px rgba(45, 212, 191, 0.3);
+        }
+
+
+        /* --- Spin Button & Action Buttons Container --- */
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 10px; /* Space between reel and buttons */
+        }
+        
+        #start {
+            background: linear-gradient(90deg, var(--color-highlight-green), #14b8a6);
+            color: #000;
+            border: none;
+            padding: 20px 80px;
+            border-radius: 14px;
+            cursor: pointer;
+            font-size: 1.35rem;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 30px var(--color-shadow-highlight);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--color-highlight-green);
+            flex-grow: 1; /* Allows it to take up available space */
+            min-width: 180px;
+        }
+
+        #start::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        #start:hover::before {
+            left: 100%;
+        }
+
+        #start:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px var(--color-shadow-highlight), 0 0 25px var(--color-highlight-green);
+        }
+
+        #start:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px var(--color-shadow-highlight);
+        }
+        
+        #start:active {
+            transform: scale(0.98);
+            box-shadow: 0 4px 15px var(--color-shadow-highlight);
+        }
+
+        #start:disabled {
+            background: rgba(255, 255, 255, 0.1);
+            cursor: not-allowed;
+            color: #c5c5c5;
+            box-shadow: none;
+        }
+        
+        /* NEW: Style for the "New Wheel" button */
+        #new-wheel-btn {
+            background: var(--color-bg-light);
+            color: var(--color-text-light);
+            border: 2px solid var(--color-primary-blue);
+            padding: 20px 30px;
+            border-radius: 14px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            flex-grow: 1;
+            min-width: 180px;
+            display: none; /* Initially hidden */
+        }
+        
+        #new-wheel-btn:hover {
+            background: var(--color-primary-blue);
+            color: #000;
+            box-shadow: 0 8px 20px var(--color-shadow-primary);
+            transform: translateY(-2px);
+        }
+        
+        #new-wheel-btn:active {
+             transform: scale(0.98);
+        }
+
+
+        /* --- Result Display --- */
+        .result-display {
+            background: rgba(44, 44, 84, 0.6);
+            backdrop-filter: blur(15px);
+            padding: 24px 48px;
+            border-radius: 16px;
+            margin-bottom: 167px;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--color-text-light);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4), 0 0 40px rgba(45, 212, 191, 0.3);
+            display: none;
+            animation: fadeIn 0.5s ease;
+            border: 2px solid var(--color-highlight-green);
+            position: relative;
+            height: auto;
+            min-height: 140px;
+            width: 100%;
+            max-width: 480px;
+            align-self: center;
+            text-align: center;
+        }
+        
+        .result-display::before {
+            content: 'FINAL RESULT';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--color-highlight-green);
+            color: #000;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            box-shadow: 0 0 10px var(--color-shadow-highlight);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 18px var(--color-shadow-highlight); }
+            50% { box-shadow: 0 0 30px var(--color-shadow-highlight); }
+            100% { box-shadow: 0 0 18px var(--color-shadow-highlight); }
+        }
+
+        .pulse-animation {
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        #selected-number {
+            font-size: 3rem;
+            font-weight: 800;
+            text-align: center;
+            display: block;
+            margin-top: 10px;
+            /* Intense Neon Text Glow */
+            text-shadow: 0 0 15px var(--color-highlight-green), 0 0 25px rgba(45, 212, 191, 0.5), 0 0 35px rgba(45, 212, 191, 0.3);
+            background: linear-gradient(to right, var(--color-highlight-green), #14b8a6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: bounce 0.8s ease-in-out;
+        }
+
+        #selected-number.enhanced-highlight {
+            animation: highlightPulse 2s ease-in-out infinite;
+            text-shadow: 0 0 20px var(--color-highlight-green), 0 0 40px rgba(45, 212, 191, 0.7), 0 0 50px rgba(45, 212, 191, 0.4);
+        }
+
+
+        /* --- Media Queries --- */
+        @media (max-width: 1024px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+                gap: 32px;
+            }
+
+            .settings, .wheel {
+                max-width: 100%;
+                padding: 30px;
+            }
+
+            .hidden-settings {
+                max-width: 100%; /* Keep max-width for column layout */
+                height: 0; /* Collapse height instead */
+                overflow: hidden;
+            }
+
+            .quick-ranges {
+                grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            }
+
+            .wheel-circle {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 16px;
+            }
+
+            .settings h1, .wheel h2 {
+                font-size: 1.75rem;
+            }
+
+            .slot {
+                font-size: 2.2rem;
+            }
+
+            .wheel-circle {
+                width: 200px;
+                height: 200px;
+            }
+
+            .wheel-number {
+                font-size: 1rem;
+            }
+
+            #start {
+                padding: 16px 50px;
+                font-size: 1.2rem;
+            }
+            
+            #new-wheel-btn {
+                 padding: 16px 30px;
+                 font-size: 1rem;
+            }
+            
+            .result-display {
+                padding: 20px 30px;
+            }
+            #selected-number {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="settings" id="settings-panel"> 
+            <h1>Spinning Wheel</h1>
+            <!-- <div class="quick-ranges">
+                <button data-start="1" data-end="10">1-10</button>
+                <button data-start="1" data-end="20">1-20</button>
+                <button data-start="1" data-end="50">1-50</button>
+                <button data-start="1" data-end="100">1-100</button>
+            </div> -->
+            <label>Start Number
+                <input id="start-input" type="number" value="1" min="0">
+            </label>
+            <label>End Number
+                <input id="end-input" type="number" value="10" min="1">
+            </label>
+            <label>Number Type
+                <select id="parity">
+                    <option>Both</option>
+                    <option>Even</option>
+                    <option>Odd</option>
+                    <option>Shuffle</option>
+                    <option>Custom</option>
+                </select>
+            </label>
+            <label>Exclude Numbers
+                <input id="exclude" placeholder="e.g. 3, 4, 6">
+            </label>
+            <div class="custom-input" style="display: none;">
+                <label>Custom Numbers (one per line)
+                    <textarea id="custom-numbers" rows="4" placeholder="1049&#10;2084&#10;7433&#10;9423&#10;4922&#10;9820&#10;0203"></textarea>
+                </label>
+            </div>
+            <label>Animation
+                <select id="animation">
+                    <option>Spinning Numbers</option>
+                    <option>Wheel Names</option>
+                </select>
+            </label>
+            <label>Spin Duration (sec.)
+                <input id="duration" type="number" value="3" min="1" max="10">
+            </label>
+            <button id="update">Update & Spin</button>
+        </div>
+        <br>
+        <div class="wheel-container">
+            <div class="wheel">
+                <h2>Random Number Wheel</h2>
+                <div class="reel-container" id="reel-container">
+                    <div class="selection-indicator pulse-animation"></div>
+                    <div class="reel" id="reel"></div>
+                    <div class="wheel-circle" id="wheel-circle">
+                        <div class="pointer"></div>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="start">Spin Wheel</button>
+                    <button id="new-wheel-btn">⚙️ New Wheel / Change Settings</button> 
+                </div>
+            </div>
+        </div>
+        <div class="result-display" id="result">Selected Number: <span id="selected-number"></span></div>
+    </div>
+    <script>
+        let numbers = [];
+        const repeats = 30;
+        let isSpinning = false;
+
+        const settingsPanel = document.getElementById('settings-panel');
+        const updateButton = document.getElementById('update');
+        const startButton = document.getElementById('start');
+        const newWheelButton = document.getElementById('new-wheel-btn');
+        const resultDisplay = document.getElementById('result');
+
+        function generateNumbers() {
+            const start = parseInt(document.getElementById('start-input').value);
+            const end = parseInt(document.getElementById('end-input').value);
+            const parity = document.getElementById('parity').value.toLowerCase();
+            const excludeStr = document.getElementById('exclude').value;
+            const excludes = excludeStr ? excludeStr.split(',').map(s => parseInt(s.trim())).filter(n => !isNaN(n)) : [];
+
+            if (parity === 'custom') {
+                const customText = document.getElementById('custom-numbers').value.trim();
+                if (!customText) {
+                    numbers = [];
+                    return numbers;
+                }
+                let seen = new Set();
+                numbers = [];
+                customText.split('\n').forEach(line => {
+                    const trimmed = line.trim();
+                    if (trimmed) {
+                        const n = parseInt(trimmed);
+                        if (!isNaN(n) && !seen.has(n)) {
+                            seen.add(n);
+                            numbers.push(n);
+                        }
+                    }
+                });
+            } else {
+                numbers = [];
+                const min = Math.min(start, end);
+                const max = Math.max(start, end);
+                for (let i = min; i <= max; i++) {
+                    if (excludes.includes(i)) continue;
+                    if (parity === 'both' || 
+                        (parity === 'even' && i % 2 === 0) || 
+                        (parity === 'odd' && i % 2 !== 0)) {
+                        numbers.push(i);
+                    }
+                }
+                if (parity === 'shuffle') {
+                    // Shuffle the final list of numbers, regardless of parity, which is a bit ambiguous, but we'll shuffle the full range for simplicity.
+                     // Re-generate full list for shuffle logic, then shuffle
+                    let fullRange = [];
+                    for (let i = min; i <= max; i++) {
+                        if (!excludes.includes(i)) fullRange.push(i);
+                    }
+                    
+                    // Fisher-Yates shuffle
+                    for (let i = fullRange.length - 1; i > 0; i--) {
+                        const j = Math.floor(Math.random() * (i + 1));
+                        [fullRange[i], fullRange[j]] = [fullRange[j], fullRange[i]];
+                    }
+                    numbers = fullRange;
+                }
+            }
+            return numbers;
+        }
+
+        function buildReel() {
+            const reel = document.getElementById('reel');
+            const wheelCircle = document.getElementById('wheel-circle');
+            const animation = document.getElementById('animation').value;
+            const reelContainer = document.getElementById('reel-container');
+            const selectionIndicator = document.querySelector('.selection-indicator');
+
+            reel.innerHTML = '';
+            wheelCircle.innerHTML = '<div class="pointer"></div>';
+            reelContainer.style.height = animation === 'Wheel Names' ? '320px' : '360px';
+
+            if (numbers.length === 0) {
+                alert('No numbers available with these settings.');
+                startButton.disabled = true;
+                return;
+            }
+            startButton.disabled = false;
+
+            if (animation === 'Spinning Numbers') {
+                reel.style.display = 'block';
+                wheelCircle.style.display = 'none';
+                selectionIndicator.style.display = 'block';
+                // Add padding slots for smooth scrolling effect
+                for(let i = 0; i < 4; i++) {
+                    const paddingDiv = document.createElement('div');
+                    paddingDiv.className = 'slot';
+                    paddingDiv.textContent = '...';
+                    reel.appendChild(paddingDiv);
+                }
+                
+                const repeated = [];
+                for (let j = 0; j < repeats; j++) {
+                    repeated.push(...numbers);
+                }
+                repeated.forEach(num => {
+                    const div = document.createElement('div');
+                    div.className = 'slot';
+                    div.textContent = num;
+                    div.dataset.value = num;
+                    reel.appendChild(div);
+                });
+                
+                // Add padding slots at the end
+                for(let i = 0; i < 4; i++) {
+                    const paddingDiv = document.createElement('div');
+                    paddingDiv.className = 'slot';
+                    paddingDiv.textContent = '...';
+                    reel.appendChild(paddingDiv);
+                }
+                // Reset reel position to the start immediately after building
+                reel.style.transition = 'none';
+                reel.style.transform = 'translateY(0px)';
+
+            } else {
+                reel.style.display = 'none';
+                wheelCircle.style.display = 'block';
+                selectionIndicator.style.display = 'none';
+                
+                // Create wheel numbers with proper positioning
+                const radius = 120; // Distance from center
+                const angleStep = (2 * Math.PI) / numbers.length; // Equal angle between numbers
+                
+                numbers.forEach((num, index) => {
+                    const div = document.createElement('div');
+                    div.className = 'wheel-number';
+                    div.textContent = num;
+                    div.dataset.value = num;
+                    
+                    // Calculate position on the circle
+                    const angle = index * angleStep;
+                    const x = radius * Math.cos(angle);
+                    const y = radius * Math.sin(angle);
+                    
+                    // Position the number and rotate the number itself to be readable
+                    div.style.transform = `translate(${x}px, ${y}px) rotate(${angle}rad)`; 
+                    wheelCircle.appendChild(div);
+                });
+                // Reset wheel position
+                wheelCircle.style.transition = 'none';
+                wheelCircle.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        function highlightNumber(number) {
+            const animation = document.getElementById('animation').value;
+            if (animation === 'Spinning Numbers') {
+                document.querySelectorAll('.slot').forEach(slot => {
+                    slot.classList.remove('highlighted');
+                });
+                const slots = document.querySelectorAll('.slot');
+                // Highlight the final visible slot that matches the number
+                for (let i = slots.length - 5; i >= 0; i--) { // Start from the last actual number slot (minus end padding)
+                    if (parseInt(slots[i].dataset.value) === number) {
+                        slots[i].classList.add('highlighted');
+                        break;
+                    }
+                }
+            } else {
+                document.querySelectorAll('.wheel-number').forEach(num => {
+                    num.classList.remove('highlighted');
+                });
+                const wheelNumbers = document.querySelectorAll('.wheel-number');
+                for (let i = 0; i < wheelNumbers.length; i++) {
+                    if (parseInt(wheelNumbers[i].dataset.value) === number) {
+                        wheelNumbers[i].classList.add('highlighted');
+                        break;
+                    }
+                }
+                document.querySelector('.pointer').style.display = 'block';
+            }
+            
+            const selectedNumberSpan = document.getElementById('selected-number');
+            selectedNumberSpan.textContent = number;
+            selectedNumberSpan.classList.add('enhanced-highlight');
+            resultDisplay.style.display = 'block';
+        }
+
+        function spinWheel() {
+            if (numbers.length === 0) {
+                alert('Please update the wheel first.');
+                return;
+            }
+            
+            if (isSpinning) return;
+            isSpinning = true;
+            startButton.disabled = true;
+            updateButton.disabled = true;
+            newWheelButton.disabled = true;
+            resultDisplay.style.display = 'none';
+
+            const duration = parseInt(document.getElementById('duration').value) || 3;
+            const animation = document.getElementById('animation').value;
+            const randomIndex = Math.floor(Math.random() * numbers.length);
+            const selectedNumber = numbers[randomIndex];
+
+            if (animation === 'Spinning Numbers') {
+                const reel = document.getElementById('reel');
+                const reelContainer = document.getElementById('reel-container');
+                const slots = reel.querySelectorAll('.slot');
+                // Use the height of the first actual number slot
+                const slotHeight = slots[4].offsetHeight; 
+                const containerHeight = reelContainer.offsetHeight;
+                
+                const spinCycles = 5 + Math.floor(Math.random() * 5); // 5-9 full cycles
+                // Target slot index: cycles * number_count + target_index + 4 (for the initial padding slots)
+                const targetSlotIndex = spinCycles * numbers.length + randomIndex + 4; 
+                
+                // Calculate translation: move the target slot to the center of the container
+                // Center position: (containerHeight / 2) - (slotHeight / 2)
+                // Target slot position from top: targetSlotIndex * slotHeight
+                // Translation needed: Center Position - Target Slot Position = -(Target Slot Position - Center Position)
+                const centerOffset = (containerHeight / 2) - (slotHeight / 2);
+                const targetPosition = targetSlotIndex * slotHeight;
+                const translate = -(targetPosition - centerOffset);
+
+
+                // Reset transition to ensure proper start position
+                reel.style.transition = 'none';
+                // Resetting to one cycle before the spin start point to smooth out the first visible spin
+                // (This is an optional aesthetic refinement for the slot machine look)
+                reel.style.transform = `translateY(-${(spinCycles - 1) * numbers.length * slotHeight}px)`; 
+                reel.offsetHeight; 
+
+                reel.style.transition = `transform ${duration}s cubic-bezier(0.23, 1, 0.32, 1)`;
+                reel.style.transform = `translateY(${translate}px)`;
+                
+                setTimeout(() => {
+                    highlightNumber(selectedNumber);
+                    isSpinning = false;
+                    startButton.disabled = false;
+                    updateButton.disabled = false;
+                    newWheelButton.disabled = false;
+                }, duration * 1000);
+            } else {
+                const wheelCircle = document.getElementById('wheel-circle');
+                const spinCycles = 5 + Math.floor(Math.random() * 5);
+                const angleStep = 360 / numbers.length;
+                // The pointer is at the top (0 degrees). We need to stop the selected number at the top.
+                // The numbers are arranged in order, so the rotation needed is the negative of the number's starting angle.
+                const targetStopAngle = 360 - (randomIndex * angleStep);
+                const spinDegrees = (spinCycles * 360) + targetStopAngle;
+
+                wheelCircle.style.transition = 'none';
+                wheelCircle.style.transform = 'rotate(0deg)';
+                wheelCircle.offsetHeight;
+
+                wheelCircle.style.transition = `transform ${duration}s cubic-bezier(0.23, 1, 0.32, 1)`;
+                wheelCircle.style.transform = `rotate(${spinDegrees}deg)`;
+                
+                setTimeout(() => {
+                    highlightNumber(selectedNumber);
+                    isSpinning = false;
+                    startButton.disabled = false;
+                    updateButton.disabled = false;
+                    newWheelButton.disabled = false;
+                }, duration * 1000);
+            }
+        }
+        
+        // NEW: Function to toggle visibility
+        function showSettings() {
+            settingsPanel.classList.remove('hidden-settings');
+            updateButton.style.display = 'block'; // Make sure the update button is visible
+            newWheelButton.style.display = 'none'; // Hide the 'New Wheel' button
+            resultDisplay.style.display = 'none';
+            // Also reset wheel to its initial state if needed, though 'buildReel' handles this
+        }
+
+        function hideSettings() {
+            settingsPanel.classList.add('hidden-settings');
+            newWheelButton.style.display = 'block'; // Show the 'New Wheel' button
+        }
+
+
+        // Event Listeners
+        document.querySelectorAll('.quick-ranges button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.getElementById('start-input').value = btn.dataset.start;
+                document.getElementById('end-input').value = btn.dataset.end;
+                generateNumbers();
+                buildReel();
+                hideSettings(); // Hide settings after quick set
+                spinWheel();
+            });
+        });
+
+        updateButton.addEventListener('click', () => {
+            generateNumbers();
+            buildReel();
+            hideSettings(); // Hide settings after update
+            spinWheel();
+        });
+
+        startButton.addEventListener('click', spinWheel);
+        
+        // NEW: Event listener for the "New Wheel" button
+        newWheelButton.addEventListener('click', showSettings);
+
+        // NEW: Event listener for parity change to handle custom
+        document.getElementById('parity').addEventListener('change', function() {
+            const customDiv = document.querySelector('.custom-input');
+            const startIn = document.getElementById('start-input');
+            const endIn = document.getElementById('end-input');
+            const excl = document.getElementById('exclude');
+            if (this.value.toLowerCase() === 'custom') {
+                customDiv.style.display = 'block';
+                startIn.disabled = true;
+                endIn.disabled = true;
+                excl.disabled = true;
+            } else {
+                customDiv.style.display = 'none';
+                startIn.disabled = false;
+                endIn.disabled = false;
+                excl.disabled = false;
+            }
+            generateNumbers();
+            buildReel();
+        });
+
+        // Initial setup
+        generateNumbers();
+        buildReel();
+        // Keep settings visible on initial load
+        // hideSettings(); // Uncomment this line if you want settings hidden on first load as well
+    </script>
+</body>
+</html>

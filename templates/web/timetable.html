@@ -1,0 +1,144 @@
+{% extends 'web/partials/base.html' %}
+{% load static %}
+{% block content %}
+
+
+<!-- bread crumb area -->
+<div class="rts-bread-crumbarea-1 rts-section-gap bg_image">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb-main-wrapper">
+                    <h1 class="title">Our Exam-Time-Table</h1>
+                    <!-- breadcrumb pagination area -->
+                    <div class="pagination-wrapper">
+                        <a href="{% url 'web:index' %}">Home</a>
+                        <i class="fa-regular fa-chevron-right"></i>
+                        <a class="active" href="">Exam-Time-Table</a>
+                    </div>
+                    <!-- breadcrumb pagination area end -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Timetable with Filter -->
+<div class="rts-section-gap">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="filter-buttons">
+                    {% for category in categories %}
+                    <button 
+                        class="filter-btn {% if category.id == selected_category %}active{% endif %}" 
+                        onclick="window.location.href='?category={{ category.id }}'">
+                        {{ category.name }}
+                    </button>
+                    {% endfor %}
+                </div>
+            </div>
+
+            {% for timetable in timetables %}
+            <div class="col-lg-12 timetable-container" data-category="{{ timetable.category.id }}">
+                <div class="timetable">
+                    <h3>{{ timetable.exam_name }} Exam Timetable</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Subject</th>
+                                <th>Platform</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for subject in timetable.subjects.all %}
+                            <tr>
+                                <td>{{ subject.date }}</td>
+                                <td>{{ subject.start_time }} To {{ subject.end_time }}</td>
+                                <td>{{ subject.name }}</td>
+                                <td>{{ subject.platform }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4">No subjects available</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<div class="section-padding pt--50 pb--120"></div>
+
+<script>
+    function filterTimetable(category) {
+        var timetables = document.querySelectorAll(".timetable-container");
+
+        timetables.forEach(function (timetable) {
+            if (timetable.getAttribute("data-category") === category) {
+                timetable.style.display = "block";
+            } else {
+                timetable.style.display = "none";
+            }
+        });
+    }
+</script>
+
+<style>
+    .timetable {
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .filter-buttons {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+
+    .filter-buttons button {
+        padding: 10px 15px;
+        border: none;
+        background-color: #822ac5;
+        color: white;
+        cursor: pointer;
+        border-radius: 5px;
+        transition: background 0.3s;
+    }
+
+    .filter-buttons button:hover {
+        background-color: #571886;
+    }
+
+    /* ✅ Active button styling */
+    .filter-buttons .active {
+        background-color: #5f26b9 !important; /* Change color for active button */
+        color: #fff;
+        font-weight: bold;
+        border: 2px solid #46146c;
+    }
+
+    @media (max-width: 600px) {
+        .timetable {
+            width: 95%;
+        }
+
+        th,
+        td {
+            padding: 8px;
+        }
+    }
+</style>
+
+
+{% endblock content %}

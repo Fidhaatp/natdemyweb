@@ -1,0 +1,94 @@
+{% extends 'web/partials/base.html' %}
+{% load static %}
+{% block content %}
+
+
+<!-- bread crumb area -->
+<div class="rts-bread-crumbarea-1 rts-section-gap bg_image">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb-main-wrapper">
+                    <h1 class="title">Our Scolorships</h1>
+                    <!-- breadcrumb pagination area -->
+                    <div class="pagination-wrapper">
+                        <a href="{% url 'web:index' %}">Home</a>
+                        <i class="fa-regular fa-chevron-right"></i>
+                        <a class="active" href="">Scolorships</a>
+                    </div>
+                    <!-- breadcrumb pagination area end -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- bread crumb area end -->
+
+<!-- rts section gap area -->
+<div class="rts-section-gap">
+    <div class="container-2">
+        <div class="row">
+            <div class="col-lg-12">
+
+                <!-- becoming instructor area start -->
+                <div class="becomeinstructor--wrapper">
+                    <div class="title-top-wrapper mb--50 mb--50">
+                        <div class="title-area-center-style">
+                            <div class="pre-title">
+                                <img src="{% static 'web/images/banner/bulb.png' %}" alt="icon">
+                                <span>Our Scolorships</span>
+                            </div>
+                        </div>
+                        <h2 class="title">Empowering Dreams</h2>
+                        <p class="disc">
+                            At the National Academy, we provide scholarships to help deserving students achieve their
+                            educational dreams.
+                        </p>
+                    </div>
+                </div>
+                <!-- becoming instructor area end -->
+
+                <!-- become a instructor tabs  -->
+                <div class="becom-instructor-tabs-area-wrapper mt--50">
+                    <ul class="nav nav-tabs" id="myTab" role="tablist">
+                        {% for category in categories %}
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link {% if category.id == category_id|default:0 %}active{% endif %}"
+                                href="?category_id={{ category.id }}">
+                                <i class="fa-regular fa-user"></i>
+                                {{ category.name }} &nbsp; &nbsp;
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+
+
+                    <div class="tab-content" id="myTabContent">
+                        <div class="tab-pane fade show active">
+                            <div class="becom-instructor-tabs-content">
+                                {% for scholarship in scholarships %}
+                                <div class="scholarship-item">
+                                    <img src="{{ scholarship.image.url }}" alt="{{ scholarship.title }}"
+                                        class="img-fluid">
+
+                                    <h6 class="title mt-5">{{ scholarship.title }}</h6>
+                                    <p>{{ scholarship.paragraph |safe }}</p>
+                                    {% comment %} <a href="">Read More</a> {% endcomment %}
+                                </div>
+                                {% empty %}
+                                <p>No scholarships available for this category.</p>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</div>
+<!-- rts section gap area end -->
+<div class="section-padding pt--50 pb--120"></div>
+
+{% endblock content %}

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Login</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'web/css/styles.css' %}">
+</head>
+
+<body>
+    <div class="login-box">
+        <h1>Login</h1>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+        
+            <p>
+                <label for="id_username">Username:</label>
+                {% if form.username.errors %}{{ form.username.errors }}{% endif %}
+                {{ form.username }}
+            </p>
+        
+            <p>
+                <label for="id_password">Password:</label>
+                {% if form.password.errors %}{{ form.password.errors }}{% endif %}
+                {{ form.password }}
+            </p>
+        
+            <button type="submit">Login</button>
+        </form>
+        
+        <p>
+            <a href="{% url 'web:register' %}">Don't have an account? Register</a>
+        </p>
+    </div>
+</body>
+
+</html>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Roboto', Arial, sans-serif;
+        background: linear-gradient(135deg, #5f26b9, #b67ee6);
+        color: #333;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .login-box {
+        background: #ffffff;
+        padding: 30px 25px;
+        border-radius: 12px;
+        width: 100%;
+        max-width: 400px;
+        box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 28px;
+        font-weight: bold;
+        color: #5f26b9;
+        margin-bottom: 20px;
+    }
+
+    form {
+        margin-top: 15px;
+    }
+
+    form label {
+        font-size: 14px;
+        color: #5f26b9;
+        text-align: left;
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 500;
+    }
+
+    form input {
+        width: 100%;
+        padding: 12px;
+        font-size: 14px;
+        margin-bottom: 20px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        transition: 0.3s ease;
+    }
+
+    form input:focus {
+        border-color: #5f26b9;
+        outline: none;
+        box-shadow: 0px 4px 8
+    }
+
+    form button {
+        background-color: #5f26b9;
+        color: #fff;
+        padding: 10px;
+        border: none;
+        border-radius: 4px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 10px;
+        transition: background-color 0.3s ease;
+    }
+
+    form button:hover {
+        background-color: #7a29b8;
+    }
+</style>
+
+<script>
+    fetch('/login/', {
+        method: 'POST',
+        headers: {
+            'X-CSRFToken': getCookie('csrftoken') // Ensure CSRF token is included
+        },
+        body: new FormData(document.querySelector('form'))
+    });
+    
+</script>

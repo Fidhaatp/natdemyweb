@@ -1,0 +1,267 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>User Registration / Sign Up</title>
+  <link rel="shortcut icon" type="image/x-icon" href="{% static 'web/images/logoBOSSE.png'%}">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+  <!-- Optional theme -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/dist/css/bootstrap-theme.min.css" integrity="sha384-rHyoN1iRsVXV4nD0JutlnGaslCJuC7uwjduW9SVrLvRYooPp2bWYgmgJQIXwl/Sp" crossorigin="anonymous">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 64px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    }
+
+    h2 {
+      text-align: center;
+      color: #003366;
+    }
+
+    .helpline {
+      color: red;
+      text-align: center;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    label {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="file"],
+    input[type="number"] {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .radio-group {
+      margin-bottom: 10px;
+      margin-top: 10px;
+    }
+
+    .radio-group input {
+      margin-right: 5px;
+    }
+
+    .photo-note {
+      font-size: 12px;
+      color: #990000;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 15px;
+      background-color: #00aaff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .btn.secondary {
+      background-color: #0077aa;
+    }
+
+    .btn.verify {
+      background-color: #00cc88;
+    }
+
+    .btn.register {
+      background-color: #007bff;
+      float: right;
+    }
+
+    .note {
+      font-size: 12px;
+      color: red;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div id="timer" style="font-weight: bold; color:rgb(255, 42, 9);"></div>
+
+    <form method="POST" enctype="multipart/form-data" id="exam-registration-form">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+    
+      <div class="row">
+        <div class="col-lg-3"></div>
+        <div class="col-lg-6">
+          <img width="230px" src="{% static 'web/images/skil.png' %}" alt="">
+        </div>
+      </div>
+    
+      <h2>BOARD OF OPEN SCHOOLING<br>& SKILL EDUCATION</h2>
+      <div class="helpline">Technical Helpline no.- +91 9207666712</div>
+    
+      <div class="row">
+        <div class="col-lg-6">
+          <label>Addmission Id</label>          {{ form.admission }}</div>
+        <div class="col-lg-6">
+          {{ form.dateofbirth.label_tag }}{{ form.dateofbirth }}
+          <small style="color: red;">Kindly input your date of birth in the DDMMYYYY format, as illustrated: 01011990</small>
+        </div>
+      </div>
+    
+      <label>Name</label>
+      {{ form.full_name }}
+    
+      <label>Father's Name</label>
+      {{ form.father_name }}
+    
+      <label>Medium Of Instruction</label>
+      {{ form.medium }}
+    
+      <label>Take Photo</label>
+      {{ form.image }}
+      <div class="photo-note">Photo format: jpg, jpeg, png. (Candidates must upload a recent photo.)</div>
+    
+      <label>Email ID</label>
+      {{ form.email }}
+    
+      <label>Mobile No</label>
+      {{ form.phone_number }}
+    
+      <label>Standard / Class</label>
+      {{ form.standerd }}
+    
+      <label>Select Stream</label>
+      {{ form.stream }}
+    
+      <button type="submit" class="btn register">Complete registration</button>
+    </form>
+    
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+      document.getElementById('exam-registration-form').addEventListener('submit', function(e) {
+          e.preventDefault();
+          const form = e.target;
+          const submitButton = form.querySelector('button[type="submit"]');
+          const originalButtonText = submitButton.innerHTML;
+          
+          // Show loading state
+          submitButton.disabled = true;
+          submitButton.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Processing...';
+      
+          fetch(form.action, {
+              method: 'POST',
+              headers: {
+                  'X-CSRFToken': '{{ csrf_token }}'
+              },
+              body: new FormData(form)
+          })
+          .then(response => {
+              if (!response.ok) {
+                  throw new Error('Network response was not ok');
+              }
+              return response.json();
+          })
+          .then(data => {
+              if (data.success) {
+                  Swal.fire({
+                      title: 'Success!',
+                      text: 'Registration completed successfully!',
+                      icon: 'success',
+                      confirmButtonText: 'OK',
+                      timer: 3000,
+                      timerProgressBar: true,
+                      willClose: () => {
+                          window.location.href = data.redirect_url || '{% url 'web:registration_completed' %}';
+                      }
+                  });
+              } else {
+                  let errorMessage = data.message || 'Please fix the following errors:';
+                  
+                  if (data.errors) {
+                      errorMessage += '\n\n';
+                      for (const [field, msgs] of Object.entries(data.errors)) {
+                          // Convert field name to more readable format
+                          const prettyField = field.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
+                          errorMessage += `• ${prettyField}: ${msgs.join(', ')}\n`;
+                      }
+                  }
+                  
+                  Swal.fire({
+                      title: 'Error!',
+                      text: errorMessage,
+                      icon: 'error',
+                      confirmButtonText: 'OK'
+                  });
+              }
+          })
+          .catch(error => {
+              Swal.fire({
+                  title: 'Error!',
+                  text: 'An unexpected error occurred. Please try again later.',
+                  icon: 'error',
+                  confirmButtonText: 'OK'
+              });
+              console.error('Error:', error);
+          })
+          .finally(() => {
+              submitButton.disabled = false;
+              submitButton.innerHTML = originalButtonText;
+          });
+      });
+      </script>
+        
+
+    <script>
+      const expiryTime = new Date("{{ form_expiry_time|safe }}").getTime();
+      const submitButton = document.querySelector("#register-form button[type='submit']");
+    
+      const timerInterval = setInterval(() => {
+        const now = new Date().getTime();
+        const distance = expiryTime - now;
+    
+        if (distance <= 0) {
+          clearInterval(timerInterval);
+          submitButton.disabled = true;
+    
+          Swal.fire({
+            icon: 'warning',
+            title: 'Time Expired',
+            text: 'Your time to complete the registration has expired.',
+            confirmButtonText: 'OK'
+          });
+    
+          return;  // exit the function to avoid running the countdown display below
+        }
+    
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        document.getElementById("timer").innerHTML = `${minutes}m ${seconds}s remaining`;
+      }, 1000);
+    </script> 
+
+
+
+</body>
+
+</html>

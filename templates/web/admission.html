@@ -1,0 +1,170 @@
+{% extends 'web/partials/base.html' %}
+{% load static %}
+{% block content %}
+
+
+<!-- bread crumb area -->
+<div class="rts-bread-crumbarea-1 rts-section-gap bg_image">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb-main-wrapper">
+                    <h1 class="title">Admission</h1>
+                    <!-- breadcrumb pagination area -->
+                    <div class="pagination-wrapper">
+                        <a href="{% url 'web:index' %}">Home</a>
+                        <i class="fa-regular fa-chevron-right"></i>
+                        <a class="active" href="">Admission</a>
+                    </div>
+                    <!-- breadcrumb pagination area end -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- bread crumb area end -->
+
+<div class="rts-contact-area rts-section-gapTop">
+    <div class="container">
+        <div class="row g-5 align-items-center">
+            <div class="title-area-center-style">
+                <div class="pre-title">
+                    <img src="{% static 'web/images/banner/bulb.png' %}" alt="icon">
+                    <span>Admission</span>
+                </div>
+                <h2 class="title">Admissions Opened in National Academy
+                </h2>
+            </div>
+            <div class="col-lg-6">
+                <div class="contact-left-area-start">
+                    <div class="title-area-left-style">
+                        <h3>Fill this Form
+                        </h3>
+                    </div>
+                    <form action="" method="post" class="contact-page-form" id="contact-form">
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="single-input">
+                                    <input id="name" name="name" type="text" placeholder="Andrew Davis ...." required>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="single-input">
+                                    <input id="email" name="email" type="email" placeholder="info@studyhub.net">
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="single-input">
+                                    <input id="number" name="number" type="number" placeholder="Your Number">
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="single-input">
+                                    <input id="text" name="text" type="text" placeholder="Your Course">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="single-input">
+                            <textarea id="message" name="message"
+                                placeholder="Let tell us about your projects"></textarea>
+                        </div>
+                        <button class="rts-btn btn-primary mt--30">Send Message</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right side: Course Bullet Points -->
+            <div class="col-lg-6">
+                <div class="course-details">
+                    <h3 class="title">Available Courses:</h3>
+                    <ul class="course-list">
+                        {% for course in courses %}
+                        <li>{{course.title}}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .rts-contact-area {
+        display: flex;
+        justify-content: center;
+        /* Centers the form horizontally */
+        align-items: center;
+        /* Centers the form vertically (optional) */
+        min-height: 100vh;
+        /* Ensures full screen height */
+    }
+
+    .course-details {
+        padding: 20px;
+        background-color: #f9f9f9;
+        /* Light background */
+        border-radius: 8px;
+        /* Rounded corners */
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        /* Subtle shadow */
+    }
+
+    .course-details .title {
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+
+    .course-list {
+        list-style: disc;
+        /* Bullet points */
+        padding-left: 20px;
+        /* Indentation for bullets */
+    }
+
+    .course-list li {
+        margin-bottom: 10px;
+        /* Spacing between items */
+        font-size: 16px;
+        line-height: 1.5;
+    }
+
+    .contact-left-area-start {
+        max-width: 900px;
+        /* Limits the form's width */
+        width: 100%;
+        /* Makes the form responsive */
+        padding: 45px;
+        /* Adds padding for better spacing */
+        background-color: #f9f9f9;
+        /* Optional: Light background */
+        border-radius: 8px;
+        /* Rounded corners */
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        /* Subtle shadow */
+    }
+
+    .title-area-left-style {
+        margin-bottom: 20px;
+        /* Adds spacing below the title */
+    }
+
+    textarea {
+        min-height: 100px;
+        /* Sets a reasonable height for the textarea */
+    }
+
+    .rts-btn {
+        width: 100%;
+        /* Button spans the form's width */
+        text-align: center;
+        /* Centers the text inside the button */
+    }
+</style>
+
+
+<div class="section-padding pt--50 pb--120"></div>
+
+
+
+{% endblock content %}

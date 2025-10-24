@@ -1,0 +1,81 @@
+{% extends 'web/partials/base.html' %}
+{% load static %}
+{% block content %}
+
+
+<!-- bread crumb area -->
+<div class="rts-bread-crumbarea-1 rts-section-gap bg_image">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb-main-wrapper">
+                    <h1 class="title">Our Course</h1>
+                    <!-- breadcrumb pagination area -->
+                    <div class="pagination-wrapper">
+                        <a href="{% url 'web:index' %}">Home</a>
+                        <i class="fa-regular fa-chevron-right"></i>
+                        <a class="active" href="">All Course</a>
+                    </div>
+                    <!-- breadcrumb pagination area end -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- bread crumb area end -->
+
+
+
+<div class="rts-course-top-rating-filter-area rts-section-gap">
+    <div class="container">
+
+        <div class="row mt--0 g-5 pb--120">
+            {% for course in courses %}
+             <div class="col-xl-3 col-lg-4 col-md-6 col-sm-6 col-12">
+                <!-- single course style two -->
+                <div class="single-course-style-three">
+                    <a href="#" class="thumbnail">
+                        <img src="{{course.image.url}}" alt="course">
+                        <!-- <div class="tag-thumb">
+                            <span>Marketing</span>
+                        </div> -->
+                    </a>
+                    <div class="body-area">
+                      
+                        <a href="{% url 'web:course_detail' course.slug %}">
+                            <h5 class="title">{{course.title}}</h5>
+                        </a>
+                        <div class="teacher-stars">
+                            <div class="teacher"><span>{{course.slug}}</span></div>
+                            <ul class="stars">
+                                <li class="span">4.5</li>
+                                <li><i class="fa-sharp fa-solid fa-star"></i></li>
+                                <li><i class="fa-sharp fa-solid fa-star"></i></li>
+                                <li><i class="fa-sharp fa-solid fa-star"></i></li>
+                                <li><i class="fa-sharp fa-regular fa-star"></i></li>
+                                <li><i class="fa-sharp fa-regular fa-star"></i></li>
+                            </ul>
+                        </div>
+                        <div class="leasson-students">
+                            <div class="lesson">
+                                <i class="fa-light fa-calendar-lines-pen"></i>
+                                <span>{{course.lessons}}</span>
+                            </div>
+                            <div class="students">
+                                <i class="fa-light fa-users"></i>
+                                <span>{{course.students}}</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <!-- single course style two end -->
+            </div> 
+            {% endfor %}
+            
+        </div>
+    </div>
+</div>
+
+
+{% endblock content %}

@@ -1,0 +1,95 @@
+{% extends 'web/partials/base.html' %}
+{% load static %}
+{% block content %}
+
+<!-- bread crumb area -->
+<div class="rts-bread-crumbarea-1 rts-section-gap bg_image">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb-main-wrapper">
+                    <h1 class="title">Our Course</h1>
+                    <!-- breadcrumb pagination area -->
+                    <div class="pagination-wrapper">
+                        <a href="{% url 'web:index' %}">Home</a>
+                        <i class="fa-regular fa-chevron-right"></i>
+                        <a class="active" href="">All Course</a>
+                    </div>
+                    <!-- breadcrumb pagination area end -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- bread crumb area end -->
+
+<div class="rts-blog-area pt--50">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="title-area-center-style">
+                    <div class="pre-title">
+                        <img src="{% static 'web/images/banner/bulb.png' %}" alt="icon">
+                        <span>Learning never exhausts the mind.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-5 mt--20">
+            <div class="col-lg-12 col-md-12 col-sm-12">
+                <div class="single-blog-style-one">
+                    <p>{{ exam.paragraph | safe }}</p>
+
+                    <!-- Exam Main PDF Download Button -->
+                    {% if exam.pdf %}
+                    <a href="{{ exam.pdf.url }}" download class="btn" style="background-color: #5f26b9; color: #fff;">
+                        Download Exam PDF
+                    </a>
+                    {% endif %}
+
+                    
+                    <h3>Subjects</h3>
+                    <ul style="display: flex; flex-wrap: wrap; gap: 10px; padding: 0;">
+                        {% for subject in subjects %}
+                        <li style="list-style: none;">
+                            <!-- <p>{{ subject.name }} - {{ subject.date|date:"M d, Y" }} at {{ subject.time|time:"h:i A" }}
+                            </p> -->
+                            <a href="{{ subject.pdf.url }}" target="_blank" class="view-btn">
+                                Download {{ subject.name }} PDF 
+                            </a>
+                        </li>
+                        {% empty %}
+                        <li>No subjects available</li>
+                        {% endfor %}
+                    </ul>
+
+                </div>
+            </div>
+
+            <!-- Styling for Buttons -->
+            <style>
+                .view-btn {
+                    background-color: #5f26b9;
+                    color: white;
+                    padding: 8px 12px;
+                    border-radius: 5px;
+                    text-decoration: none;
+                    font-size: 14px;
+                    display: inline-block;
+                    transition: 0.3s ease-in-out;
+                }
+
+                .view-btn:hover {
+                    background-color: #4a126d;
+                }
+            </style>
+
+        </div>
+    </div>
+</div>
+
+
+<div class="section-padding pt--50 pb--120"></div>
+
+{% endblock content %}

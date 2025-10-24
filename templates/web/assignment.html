@@ -1,0 +1,126 @@
+{% extends 'web/partials/base.html' %}
+{% load static %}
+{% block content %}
+
+<!-- bread crumb area -->
+<div class="rts-bread-crumbarea-1 rts-section-gap bg_image">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb-main-wrapper">
+                    <h1 class="title">Our Assignments</h1>
+                    <!-- breadcrumb pagination area -->
+                    <div class="pagination-wrapper">
+                        <a href="{% url 'web:index' %}">Home</a>
+                        <i class="fa-regular fa-chevron-right"></i>
+                        <a class="active" href="">Assignments</a>
+                    </div>
+                    <!-- breadcrumb pagination area end -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- bread crumb area end -->
+
+
+<!-- rts section gap area -->
+<div class="rts-section-gap">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+
+                <!-- becoming instructor area start -->
+                <div class="becomeinstructor--wrapper">
+                    <div class="title-top-wrapper mb--50 mb--50">
+                        <div class="title-area-center-style">
+                            <div class="pre-title">
+                                <img src="{% static 'web/images/banner/bulb.png' %}" alt="icon">
+                                <span>Our Scolorships</span>
+                            </div>
+                        </div>
+                        <h2 class="title">Empowering Dreams</h2>
+                        <p class="disc">
+                            At the National Academy, we provide scholarships to help deserving students achieve their
+                            educational dreams.
+                        </p>
+                    </div>
+                </div>
+                <!-- becoming instructor area end -->
+                <div class="becom-instructor-tabs-area-wrapper mt--50">
+                    <ul class="nav nav-tabs" id="myTab" role="tablist">
+                        {% for category in categories %}
+                        <li class="nav-item" role="presentation">
+                            <a class="nav-link {% if category.id == category_id|default:2 %}active{% endif %}"
+                                href="?category_id={{ category.id }}">
+                                <i class="fa-regular fa-note"></i>
+                                {{ category.name }} &nbsp; &nbsp;
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+
+                    <div class="tab-content" id="myTabContent">
+                        <div class="tab-pane fade show active">
+                            <div class="becom-instructor-tabs-content">
+                                {% for assignment in assignments %}
+                                <div class="assignment-item">
+                                    <p>{{ assignment.paragraph |safe }}</p>
+                                    <ul id="assignment-list">
+                                        {% for subject in assignment.subjects.all %}
+                                        <li id="assignment-item">
+                                            <a href="{{ subject.pdf.url }}" target="_blank" class="view-btn">
+                                                {{ subject.name }} PDF
+                                            </a>
+                                        </li>
+                                        {% endfor %}
+                                    </ul>
+
+                                </div>
+                                {% empty %}
+                                <p>No assignments available for this category.</p>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- rts section gap area end -->
+<div class="section-padding pt--50 pb--120"></div>
+
+<style>
+    #assignment-list {
+        display: flex;
+        gap: 10px;
+        /* Adds space between items */
+        padding: 0;
+    }
+
+    #assignment-item {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .view-btn {
+        background-color: #5f26b9;
+        color: white;
+        padding: 8px 12px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-size: 14px;
+        display: inline-block;
+        transition: 0.3s ease-in-out;
+    }
+
+    .view-btn:hover {
+        background-color: #4a126d;
+        color: #fff;
+    }
+</style>
+
+{% endblock content %}

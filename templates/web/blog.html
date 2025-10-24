@@ -1,0 +1,81 @@
+{% extends 'web/partials/base.html' %}
+{% load static %}
+{% block content %}
+
+
+<!-- bread crumb area -->
+<div class="rts-bread-crumbarea-1 rts-section-gap bg_image">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb-main-wrapper">
+                    <h1 class="title">Our Blogs</h1>
+                    <!-- breadcrumb pagination area -->
+                    <div class="pagination-wrapper">
+                        <a href="{% url 'web:index' %}">Home</a>
+                        <i class="fa-regular fa-chevron-right"></i>
+                        <a class="active" href="">Blogs</a>
+                    </div>
+                    <!-- breadcrumb pagination area end -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- bread crumb area end -->
+
+
+<!-- rts blog area start -->
+<div class="rts-section-gap rts-blog-area">
+    <div class="container pb--130">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="title-area-center-style">
+                    <div class="pre-title">
+                        <img src="{% static 'web/images/banner/bulb.png' %}" alt="icon">
+                        <span>News & Article</span>
+                    </div>
+                    <h2 class="title">Stay Updated with National Academy</h2>
+                    <p class="post-title">Our mission is to empower learners by providing the latest insights and
+                        updates on education, career growth, and skill development.</p>
+                </div>
+            </div>
+        </div>
+        <div class="row g-5 mt--20">
+            {% for blog in blogs %}
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="single-blog-style-one">
+                    <a href="{% url 'web:blog_details' blog.slug %}" class="thumbnail">
+                        <img src="{{blog.image.url}}" alt="blog">
+                        <div class="tags-area">
+                            <span>{{blog.tag}}</span>
+                        </div>
+                    </a>
+                    <div class="blog-top-area">
+                        <div class="single">
+                            <i class="fa-light fa-calendar-days"></i>
+                            <p>{{blog.date}}</p>
+                        </div>
+                        <div class="single">
+                            <i class="fa-light fa-user"></i>
+                            <p>{{blog.post}}</p>
+                        </div>
+                    </div>
+                    <a href="{% url 'web:blog_details' blog.slug %}">
+                        <h5 class="title">{{blog.title}}</h5>
+                    </a>
+                    <div class="button-area">
+                        <a href="{% url 'web:blog_details' blog.slug %}" class="rts-btn btn-primary readmore-btn">Read
+                            More <i class="fa-regular fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+<!-- rts blog area end -->
+
+<div class="section-padding pt--50 pb--120"></div>
+
+{% endblock content %}

@@ -1,0 +1,19 @@
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+
+# SQLite database
+*.sqlite3
+
+# Django static and media
+media/
+staticfiles/
+*.log
+
+# Environment
+venv/
+.env
+
+# IDE folders
+.vscode/
+.idea/

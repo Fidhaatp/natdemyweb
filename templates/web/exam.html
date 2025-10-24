@@ -1,0 +1,240 @@
+{% extends 'web/partials/base.html' %}
+{% load static %}
+{% block content %}
+
+<!-- bread crumb area -->
+<div class="rts-bread-crumbarea-1 rts-section-gap bg_image">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb-main-wrapper">
+                    <h1 class="title">Our Exams</h1>
+                    <!-- breadcrumb pagination area -->
+                    <div class="pagination-wrapper">
+                        <a href="{% url 'web:index' %}">Home</a>
+                        <i class="fa-regular fa-chevron-right"></i>
+                        <a class="active" href="">Exams</a>
+                    </div>
+                    <!-- breadcrumb pagination area end -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- bread crumb area end -->
+
+<div class="ticker-wrapper-h mt--20">
+    <div class="heading">Exam Notifications</div>
+
+    <ul class="news-ticker-h">
+        {% for notification in notifications %}
+        <li><a href="{% url 'web:course' %}">{{ notification.notification }} &nbsp; &nbsp; | &nbsp;</a></li>
+        {% empty %}
+        <li>No new Exam notifications.</li>
+        {% endfor %}
+    </ul>
+</div>
+
+
+<style>
+    .ticker-wrapper-h {
+        display: flex;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid #5f26b9;
+        background-color: #5f26b9;
+
+    }
+
+
+    .ticker-wrapper-h .heading {
+        background-color: #2d014e;
+        color: #fff;
+        padding: 8px 13px;
+        flex: 0 0 auto;
+        z-index: 1000;
+    }
+
+    .ticker-wrapper-h .heading:after {
+        content: "";
+        position: absolute;
+        top: 5px;
+        border-left: 20px solid #2d014e;
+        border-top: 17px solid transparent;
+        border-bottom: 15px solid transparent;
+    }
+
+
+    .news-ticker-h {
+        display: flex;
+        margin: 0;
+        padding: 0;
+        padding-left: 90%;
+        z-index: 999;
+
+        animation-iteration-count: infinite;
+        animation-timing-function: linear;
+        animation-name: tic-h;
+        animation-duration: 30s;
+
+    }
+
+    .news-ticker-h:hover {
+        animation-play-state: paused;
+
+    }
+
+    .news-ticker-h li {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        white-space: nowrap;
+        padding-left: 20px;
+    }
+
+    .news-ticker-h li a {
+        color: #fff;
+        font-weight: bold;
+    }
+
+    .news-ticker-h li a :hover {
+        color: #fff !important;
+    }
+
+    @keyframes tic-h {
+        0% {
+            -webkit-transform: translate3d(0, 0, 0);
+            transform: translate3d(0, 0, 0);
+            visibility: visible;
+        }
+
+        100% {
+            -webkit-transform: translate3d(-100%, 0, 0);
+            transform: translate3d(-100%, 0, 0);
+        }
+    }
+</style>
+
+<!-- rts blog area start -->
+<div class="rts-section-gap rts-blog-area">
+    <div class="container pb--130">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="title-area-center-style">
+                    <div class="pre-title">
+                        <img src="{% static 'web/images/banner/bulb.png' %}" alt="icon">
+                        <span>Our Exam</span>
+                    </div>
+                    <h2 class="title">Stay Updated with Exam</h2>
+                    <p class="post-title">You'll find something to spark your curiosity and enhance</p>
+                </div>
+            </div>
+        </div>
+        <div class="row g-5 mt--20">
+            <style>
+                .exam-card {
+                    background: #fff;
+                    border-radius: 5px;
+                    border: 3px solid #f0f0f0;
+                    padding: 40px;
+                    transition: transform 0.3s ease-in-out;
+                }
+
+                .exam-card:hover {
+                    transform: translateY(-5px);
+                    box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.15);
+                }
+
+                .exam-title {
+                    font-size: 20px;
+                    font-weight: bold;
+                    color: #5a32a3;
+                }
+
+                .exam-icon {
+                    font-size: 22px;
+                    color: #5a32a3;
+                }
+
+                .fa-regular,
+                .far {
+                    font-family: "Font Awesome 6 Pro";
+                    font-weight: 370;
+                }
+
+                .exam-info {
+                    font-size: 14px;
+                    color: #555;
+                }
+
+                .exam-footer {
+                    display: flex;
+                    justify-content: space-between;
+                    align-items: center;
+                    margin-top: 15px;
+                }
+
+                .exam-btn {
+                    background: #5a32a3;
+                    color: white;
+                    padding: 8px 16px;
+                    border-radius: 8px;
+                    text-decoration: none;
+                    font-weight: 500;
+                    display: inline-block;
+                }
+
+                .exam-btn:hover {
+                    background: #5a30a8;
+                    color: white;
+                }
+                @media screen and (max-width: 768px) {
+                    .exam-btn {
+                        padding: 6px 14px;
+                        margin-left: 13px;
+                        font-size: 14px;
+                    }
+                }
+            </style>
+
+            {% for exam in exams %}
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <div class="exam-card">
+                    <h5 class="exam-title">{{ exam.title }}</h5>
+
+                    <div class="d-flex align-items-start gap-3 mt-3">
+                        <i class="fa-regular fa-calendar-days exam-icon"></i>
+                        <div>
+                            <p class="mb-1">
+                                <strong>Start:</strong> {{ exam.start_date|date:"M d, Y" }} at {{ exam.start_time|time:"h:i A" }}
+                            </p>
+                            <p class="mb-0">
+                                <strong>Finish:</strong> {{ exam.end_date|date:"M d, Y" }}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="exam-footer">
+                        <div class="d-flex align-items-center gap-2">
+                            <i class="fa-regular fa-user exam-icon"></i>
+                            <p class="exam-info mt-lg-3">{{ exam.post }}</p>
+                        </div>
+                        <a href="{% url 'web:exam_detail' exam.id %}" class="exam-btn">
+                            More about exam <i class="fa-regular fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p>No scheduled exams available yet.</p>
+            {% endfor %}
+
+        </div>
+
+    </div>
+</div>
+<!-- rts blog area end -->
+
+<!-- <div class="section-padding pt--50 pb--120"></div> -->
+
+{% endblock content %}

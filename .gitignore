@@ -1,0 +1,18 @@
+# Django
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.log
+
+# Environments
+venv/
+.env/
+
+# Media & large static files
+/media/
+staticfiles/
+
+# System
+.DS_Store
+*.bak
+*.swp

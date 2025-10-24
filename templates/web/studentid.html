@@ -1,0 +1,128 @@
+{% extends 'web/partials/base.html' %}
+{% load static %}
+{% block content %}
+<div class="section-padding pt--10 pb--50"></div>
+<div class="container">
+    <center>
+        <div class="id-card">
+            <!-- Top Ribbon -->
+            <div class="ribbon top-ribbon"></div>
+
+            <div class="header">
+                <img src="/static/web/images/header.png" width="100%" alt="">
+                <img class="mt--20" src="{% static 'web/images/logo/national-logo.png' %}" alt="logo" height="80px"
+                    width="190px">
+                <!-- <h2>Student</h2> -->
+            </div>
+            <div class="content mt--20">
+                <div class="photo">
+                    <img src="https://lh6.googleusercontent.com/proxy/vvurdmt_IBkuMns_VpM9QkoM1ITPpa0GWn1gYSLbo_g5p5Sr7I7bH2mtDoMFUnzaerKBr8JJK_QyEnR1V9hm435Q0kbqGhuCvpNyxxD1SM37joDo3ambsH9Y8j0QSJoYj2d6QE0fpFHo-6E"
+                        alt="Student Photo">
+                </div>
+                <div class="details">
+                    <p><strong>Name:</strong> John Doe</p>
+                    <p><strong>Student ID:</strong> 12345</p>
+                    <p><strong>Course:</strong> Computer Science</p>
+                    <p><strong>Batch:</strong> 2023 - 2023</p>
+                    <p><strong>Join Date:</strong> 12/31/2025</p>
+                </div>
+            </div>
+
+            <!-- Bottom Ribbon -->
+            <div class="ribbon bottom-ribbon"></div>
+
+            <div class="footer">
+                <!-- <p>If found, please return to the National Academy Office.</p> -->
+                <img src="/static/web/images/header2.png" width="100%" alt="">
+            </div>
+        </div>
+        <a href="{% url 'web:course' %}" class="rts-btn btn-primary with-arrow mt--20">Download Your ID Card<i></i></a>
+    </center>
+</div>
+<style>
+    .id-card {
+        justify-content: center;
+        align-items: center;
+        background-color: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        width: 400px;
+        padding: 20px;
+        text-align: center;
+        border: 2px solid #5f26b9;
+        /* Purple border */
+    }
+
+    .header h1 {
+        font-size: 24px;
+        margin: 0;
+        color: #5f26b9;
+        /* Purple color for the university name */
+    }
+
+    .header h2 {
+        font-size: 18px;
+        margin: 5px 0 20px;
+        color: #3EB75E;
+        /* Green color for the title */
+    }
+
+    .content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .photo img {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        border: 3px solid #5f26b9;
+        /* Purple border for the photo */
+    }
+
+    .details {
+        text-align: left;
+        margin-top: 20px;
+    }
+
+    .details p {
+        margin: 10px 0;
+        font-size: 14px;
+        color: #555;
+    }
+
+    .details strong {
+        color: #5f26b9;
+        /* Purple color for bold text */
+    }
+
+    .footer {
+        margin-top: 20px;
+        font-size: 12px;
+        color: #3EB75E;
+        /* Green color for the footer text */
+    }
+
+    @media screen and (max-width: 480px) {
+        .id-card {
+            width: 90%;
+            padding: 15px;
+        }
+
+        .photo img {
+            width: 80px;
+            height: 80px;
+        }
+
+        .details {
+            font-size: 12px;
+        }
+
+        .footer {
+            font-size: 10px;
+        }
+    }
+</style>
+<div class="section-padding pt--50 pb--120"></div>
+{% endblock content %}

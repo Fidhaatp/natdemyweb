@@ -1,0 +1,164 @@
+{% extends 'web/partials/base.html' %}
+{% load static %}
+{% block content %}
+
+<!-- bread crumb area -->
+<div class="rts-bread-crumbarea-1 rts-section-gap bg_image">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb-main-wrapper">
+                    <h1 class="title">Contact Us</h1>
+                    <!-- breadcrumb pagination area -->
+                    <div class="pagination-wrapper">
+                        <a href="{% url 'web:index' %}">Home</a>
+                        <i class="fa-regular fa-chevron-right"></i>
+                        <a class="active" href="">Contact us</a>
+                    </div>
+                    <!-- breadcrumb pagination area end -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- bread crumb area end -->
+
+
+<!-- rts contact area start -->
+<div class="rts-contact-area rts-section-gapTop">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-xl-5">
+                <!-- contact left area start -->
+                <div class="contact-left-area-start">
+                    <div class="title-area-left-style">
+                        <div class="pre-title">
+                            <img src="{% static 'web/images/banner/bulb.png' %}" alt="icon">
+                            <span>Contact</span>
+                        </div>
+                        <h2 class="title">
+                            <span>Connect with National Academy!</span>
+                        </h2>
+                    </div>
+                    <form method="post" class="ajax reload contact-page-form" id="contactForm">
+                        {% csrf_token %}
+                        <div class="single-input">
+                            {{ form.name }}
+                        </div>
+                        <div class="single-input">
+                            {{ form.number }}
+                        </div>
+                        <div class="single-input">
+                            {{ form.course }}
+                        </div>
+                        <div class="single-input">
+                            {{ form.email }}
+                        </div>
+                        <div class="single-input">
+                            {{ form.message }}
+                        </div>
+                        <button type="submit" class="rts-btn btn-primary mt--30">Send Message</button>
+                    </form>
+                    <div id="form-messages" class="mt--20"></div>
+                </div>
+                <!-- contact left area end -->
+            </div>
+            <div class="col-xl-7 pl--50 pl_lg--15 pl_md--15 pl_sm--15 pb_md--100 pb_sm--100">
+                <div class="contact-map-area-start">
+                    <div class="single-maptop-info">
+                        <div class="icon">
+                            <img src="{% static 'web/images/contact/02.png' %}" alt="contact">
+                        </div>
+                        <p class="disc">
+                            National Academy, parappanagdi, Murikkal
+                        </p>
+                    </div>
+                    <div class="single-maptop-info">
+                        <div class="icon">
+                            <img src="{% static 'web/images/contact/03.png' %}" alt="contact">
+                        </div>
+                        <a href="tel:+4733378901">+91 9037 119 984</a> <br>
+                        <a href="tel:+4733378901">+91 9207 666 652</a>
+                    </div>
+                    <div class="single-maptop-info">
+                        <div class="icon">
+                            <img src="{% static 'web/images/contact/04.png' %}" alt="contact">
+                        </div>
+                        <p class="disc">
+                            Mon to Fri : 09:30 AM to 06:00 PM <br>
+                        </p>
+                    </div>
+                </div>
+                <div class="map-bottom-area mt--30">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2460.1720624366726!2d75.86568815091958!3d11.04351547102607!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba65398dec98f41%3A0x6294f24c6a6f525f!2sNational%20Academy-%20Distance%20education%20centre!5e0!3m2!1sen!2sin!4v1735895077857!5m2!1sen!2sin"
+                        width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="rts-section-gap">
+
+</div>
+
+<!-- SweetAlert2 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.5.1/dist/sweetalert2.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.5.1/dist/sweetalert2.all.min.js"></script>
+
+<script>
+    // Handling the form submission
+    const form = document.getElementById('contactForm');
+
+    form.addEventListener('submit', function (event) {
+        event.preventDefault(); // Prevent the form from submitting the traditional way
+
+        const formData = new FormData(form);
+
+        // Send the form data using AJAX
+        fetch("", {
+            method: "POST",
+            body: formData,
+            headers: {
+                "X-Requested-With": "XMLHttpRequest",  // Ensure the request is handled as AJAX
+            },
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === "true") {
+                    // Success
+                    Swal.fire({
+                        title: data.title,
+                        text: data.message,
+                        icon: "success",
+                        confirmButtonText: "OK",
+                    }).then(() => {
+                        // Optionally reset the form after successful submission
+                        form.reset();
+                    });
+                } else {
+                    // Form validation errors
+                    Swal.fire({
+                        title: data.title,
+                        text: data.message,
+                        icon: "error",
+                        confirmButtonText: "Try Again",
+                    });
+                }
+            })
+            .catch(error => {
+                // Handle unexpected errors
+                Swal.fire({
+                    title: "Error!",
+                    text: "Something went wrong. Please try again.",
+                    icon: "error",
+                    confirmButtonText: "OK",
+                });
+                console.error("Error:", error);
+            });
+    });
+</script>
+
+{% endblock content %}

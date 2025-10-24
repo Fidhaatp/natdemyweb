@@ -1,0 +1,246 @@
+{% extends 'web/partials/base.html' %}
+{% load static %}
+{% block content %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<!-- Breadcrumb -->
+<div class="rts-bread-crumbarea-1 rts-section-gap bg_image">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb-main-wrapper">
+                    <h1 class="title">Our Results</h1>
+                    <div class="pagination-wrapper">
+                        <a href="{% url 'web:index' %}">Home</a>
+                        <i class="fa-regular fa-chevron-right"></i>
+                        <a class="active" href="">Results</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Search Form -->
+<div class="rts-course-top-rating-filter-area rts-section-gap">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="title-area-center-style">
+                    <div class="pre-title">
+                        <img src="{% static 'web/images/banner/bulb.png' %}" alt="icon">
+                        <span>Exam Results</span>
+                    </div>
+                    <h2 class="title">Explore Our Exam-Result</h2>
+                    <p class="post-title">You'll find something to spark your curiosity and enhance</p>
+                </div>
+            </div>
+        </div>
+        <div class="ticker-wrapper-h mt--20">
+            <div class="heading">Result Notifications</div>
+
+            <ul class="news-ticker-h">
+                {% for notification in notifications %}
+                <li><a href="{% url 'web:course' %}">{{ notification.notification }} &nbsp; &nbsp; | &nbsp;</a></li>
+                {% empty %}
+                <li>No new result notifications.</li>
+                {% endfor %}
+            </ul>
+        </div>
+
+
+        <style>
+            .ticker-wrapper-h {
+                display: flex;
+                position: relative;
+                overflow: hidden;
+                border: 1px solid #5f26b9;
+                background-color: #5f26b9;
+
+            }
+
+
+            .ticker-wrapper-h .heading {
+                background-color: #2d014e;
+                color: #fff;
+                padding: 8px 13px;
+                flex: 0 0 auto;
+                z-index: 1000;
+            }
+
+            .ticker-wrapper-h .heading:after {
+                content: "";
+                position: absolute;
+                top: 5px;
+                border-left: 20px solid #2d014e;
+                border-top: 17px solid transparent;
+                border-bottom: 15px solid transparent;
+            }
+
+
+            .news-ticker-h {
+                display: flex;
+                margin: 0;
+                padding: 0;
+                padding-left: 90%;
+                z-index: 999;
+
+                animation-iteration-count: infinite;
+                animation-timing-function: linear;
+                animation-name: tic-h;
+                animation-duration: 30s;
+
+            }
+
+            .news-ticker-h:hover {
+                animation-play-state: paused;
+
+            }
+
+            .news-ticker-h li {
+                display: flex;
+                width: 100%;
+                align-items: center;
+                white-space: nowrap;
+                padding-left: 20px;
+            }
+
+            .news-ticker-h li a {
+                color: #fff;
+                font-weight: bold;
+            }
+
+            .news-ticker-h li a :hover {
+                color: #fff !important;
+            }
+
+            @keyframes tic-h {
+                0% {
+                    -webkit-transform: translate3d(0, 0, 0);
+                    transform: translate3d(0, 0, 0);
+                    visibility: visible;
+                }
+
+                100% {
+                    -webkit-transform: translate3d(-100%, 0, 0);
+                    transform: translate3d(-100%, 0, 0);
+                }
+            }
+        </style>
+        <div class="section-padding pt--50 pb--50">
+            <form method="POST" class="search-container">
+                {% csrf_token %}
+                <input type="text" name="student_id" placeholder="Enter Student ID" required>
+                <button type="submit">See Your Result</button>
+            </form>
+        </div>
+
+        <div class="card">
+            <div class="card-body">
+                <!-- <p>Debug: Results Count: {{ results|length }}</p> -->
+                {% if results %}
+                {% with results.0 as result %}
+                <h3 class="card-title">Results for Student ID: {{ student_id }}</h3>
+                <p class="text-center">
+                    <b>Student Name: {{ result.student_name }} &nbsp;| &nbsp; Exam Title: {{ result.exam.title }} &nbsp;
+                        |
+                        &nbsp; Publish Date: {{ result.publish_date }} &nbsp; | &nbsp; End Date: {{ result.end_date }}
+                        </b>
+                </p>
+                {% endwith %}
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Max Score</th>
+                                <th>Pp</th>
+                                <th>Score</th>
+                                <th>Total Score</th>
+                                <th>Grade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for result in results %}
+                            <tr>
+                                <td>{{ result.subject_of_exam.subject }}</td>
+                                <td>{{ result.subject_of_exam.max_score }}</td>
+                                <td>{{ result.PP }}</td>
+                                <td>{{ result.score }}</td>
+                                <td>{{ result.score|add:result.PP }}</td>
+                                <td>{{ result.grade }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Summary Section -->
+                <div class="summary-container">
+                    <button class="summary-box">Total Score: {{ total_score }}</button> &nbsp;
+                    <button class="summary-box">Percentage: {% if percentage is not None %}{{ percentage|floatformat:2 }}%{% else %}N/A{% endif %}</button>
+                    <div class="text-center ms-2">
+                        <button id="download-result" class="btndwn">
+                            Download Result
+                        </button>
+                    </div>
+                </div>
+                {% else %}
+                <p>No results available yet. Please check back later.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+<div class="section-padding pt--10 pb--120"></div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        let downloadBtn = document.getElementById("download-result");
+        if (downloadBtn) {
+            downloadBtn.addEventListener("click", function () {
+                let resultSection = document.querySelector(".card-body"); // Select result section
+
+                downloadBtn.style.visibility = "hidden";
+
+                setTimeout(() => {
+                    html2canvas(resultSection, { scrollY: -window.scrollY, scale: 2 }).then(function (canvas) {
+                        let ctx = canvas.getContext("2d");
+
+                        let watermark = new Image();
+                        watermark.src = "/static/web/images/logo/national-logo.png";
+
+                        watermark.onload = function () {
+                            let watermarkWidth = canvas.width * 0.10;
+                            let watermarkHeight = watermarkWidth * 0.35;
+
+                            let xPos = (canvas.width - watermarkWidth) / 2;
+                            let yPos = canvas.height - watermarkHeight - 20;
+
+                            ctx.globalAlpha = 0.2;
+                            ctx.drawImage(watermark, xPos, yPos, watermarkWidth, watermarkHeight);
+                            ctx.globalAlpha = 1;
+
+                            let image = canvas.toDataURL("image/png");
+                            let link = document.createElement("a");
+                            link.href = image;
+                            link.download = "Result.png";
+                            document.body.appendChild(link);
+                            link.click();
+                            document.body.removeChild(link);
+
+                            downloadBtn.style.visibility = "visible";
+                        };
+
+                        watermark.onerror = function () {
+                            alert("Error loading watermark image. Check file path!");
+                            downloadBtn.style.visibility = "visible";
+                        };
+                    });
+                }, 100);
+            });
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exam Registration Form</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="shortcut icon" type="image/x-icon" href="{% static 'web/images/logoBOSSE.png'%}">
+
+
+  <style>
+    .responsive-bg {
+      background-image: url("{% static 'web/gvm.png' %}");
+    }
+
+    /* Tablets (min-width: 600px) */
+    @media (min-width: 600px) {
+      .responsive-bg {
+        background-repeat: no-repeat;
+      }
+    }
+
+    @media only screen and (max-width: 600px) {
+      .responsive-bg {
+        background-image: url("{% static 'web/gvmcopy.png' %}");
+        height: 545px;
+        background-repeat: no-repeat;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+  <div class="responsive-bg">
+    <div class="max-w-3xl bg-white rounded-2xl shadow-lg p-8  space-y-6">
+      <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-gray-800 text-center mb-6">
+        EXAMINATION PROCEDURE AND INSTRUCTIONS</h2>
+      <h1 class="sm:text-xl text-lg"> </h1>
+      <p class="text-gray-700 text-m sm:text-m" style="text-align: justify;"> Examination Procedure And Instruction 
+        All candidates are strictly advised to read and fully understand the instructions before proceeding. Once the 
+        <b>Start Exam</b> button is clicked, the examination must be completed within a <b> strict time limit of three (3) hours.</b>
+         The exam can be attempted between 10:00 AM and 10:00 PM, and it is the candidate’s responsibility to ensure timely
+          completion within this window. Before starting the exam, please ensure that you have your Admission ID and a passport-size
+           photograph readily available. Proceed with the examination only after thoroughly understanding all the guidelines provided.
+            All entries in the exam form must be filled in BLOCK LETTERS (uppercase English alphabets only). If you face any doubts
+             or technical issues during the exam, please contact the Technical Support Team immediately. Strict adherence to these
+              guidelines is essential for the successful and smooth completion of the examination process.
+      </p>
+
+      <div class="flex justify-center">
+        <button
+          class="px-6 py-3 bg-blue-600 text-white text-base font-medium rounded-xl hover:bg-blue-700 transition duration-300">
+          <a href="{% url 'web:public_exam' %}">Get Started</a>
+        </button>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

@@ -1,0 +1,104 @@
+{% extends 'web/partials/base.html' %}
+{% load static %}
+{% block content %}
+
+
+<!-- bread crumb area -->
+<div class="rts-bread-crumbarea-1 rts-section-gap bg_image">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb-main-wrapper">
+                    <h1 class="title">Our Notifications</h1>
+                    <!-- breadcrumb pagination area -->
+                    <div class="pagination-wrapper">
+                        <a href="{% url 'web:index' %}">Home</a>
+                        <i class="fa-regular fa-chevron-right"></i>
+                        <a class="active" href="">Notifications</a>
+                    </div>
+                    <!-- breadcrumb pagination area end -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- bread crumb area end -->
+<div class="section-padding pt--10 pb--50"></div>
+<div class="container">
+    <div class="container">
+        <h2>Notifications</h2>
+        {% for notification in notifications %}
+        <div class="notification">
+            <p class="date">{{ notification.date }}</p>
+            <p>
+                <strong>{{ notification.title }}</strong>
+                <span class="read-more" onclick="toggleContent(this)">Read More</span>
+            </p>
+            <div class="content" style="display: none;">
+                {{ notification.content }}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% comment %} <div class="notification">
+        <p class="date">February 10, 2025</p>
+        <p><strong>Holiday Announcement:</strong> The institution will be closed on February 25, 2025, for a public
+            holiday.</p>
+    </div> {% endcomment %}
+</div>
+<div class="section-padding pt--50 pb--130"></div>
+<style>
+    .notification {
+        background: #fff;
+        padding: 15px;
+        border-left: 5px solid #5f26b9;
+        margin-bottom: 15px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        text-align: left;
+    }
+    
+    .date {
+        font-size: 14px;
+        color: #777;
+        margin-bottom: 5px;
+    }
+    
+    p {
+        margin: 0;
+        color: #333;
+    }
+    
+    strong {
+        color: #5f26b9;
+    }
+    
+    .read-more {
+        color: #5f26b9;
+        cursor: pointer;
+        text-decoration: underline;
+        margin-left: 10px;
+    }
+    
+    .content {
+        margin-top: 10px;
+        padding: 10px;
+        background: #f9f9f9;
+        border-left: 3px solid #ddd;
+    }
+</style>
+
+<script>
+    function toggleContent(element) {
+        const content = element.parentElement.nextElementSibling;
+        if (content.style.display === "none") {
+            content.style.display = "block";
+            element.textContent = "Read Less";
+        } else {
+            content.style.display = "none";
+            element.textContent = "Read More";
+        }
+    }
+</script>
+
+{% endblock content %}

@@ -1,0 +1,158 @@
+{% extends 'web/partials/base.html' %}
+{% load static %}
+{% block content %}
+
+
+<!-- bread crumb area -->
+<div class="rts-bread-crumbarea-1 rts-section-gap bg_image">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb-main-wrapper">
+                    <h1 class="title">Our Learning Resources</h1>
+                    <!-- breadcrumb pagination area -->
+                    <div class="pagination-wrapper">
+                        <a href="{% url 'web:index' %}">Home</a>
+                        <i class="fa-regular fa-chevron-right"></i>
+                        <a class="active" href="">Learning Resources</a>
+                    </div>
+                    <!-- breadcrumb pagination area end -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="section-padding pt--50 pb--120"></div>
+<!-- bread crumb area end -->
+<div class="container">
+
+    <!-- PDF Resources Section -->
+    <section class="resource-section">
+        <h2>Learning Commerce ( Political )</h2>
+        <div class="resource-list g-5">
+            <div class="resource-item">
+                <h3>English Basics</h3>
+                <p>A comprehensive guide to basic mathematics concepts.</p>
+                <a href="math_basics.pdf" download class="download-btn">Download PDF</a>
+                <a href="https://www.youtube.com/watch?v=example2" target="_blank" class="video-btn">Learn English</a>
+            </div>
+            <div class="resource-item">
+                <h3>Poltics Fundamentals</h3>
+                <p>Learn the fundamentals of physics, chemistry, and biology.</p>
+                <a href="science_fundamentals.pdf" download class="download-btn">Download PDF</a>
+                <a href="https://www.youtube.com/watch?v=example2" target="_blank" class="video-btn">Learn Poltics</a>
+            </div>
+            <div class="resource-item">
+                <h3>Poltics Fundamentals</h3>
+                <p>Learn the fundamentals of physics, chemistry, and biology.</p>
+                <a href="science_fundamentals.pdf" download class="download-btn">Download PDF</a>
+                <a href="https://www.youtube.com/watch?v=example2" target="_blank" class="video-btn">Learn Poltics</a>
+            </div>
+        </div>
+        <div class="resource-list mt-5">
+            <div class="resource-item">
+                <h3>English Basics</h3>
+                <p>A comprehensive guide to basic mathematics concepts.</p>
+                <a href="math_basics.pdf" download class="download-btn">Download PDF</a>
+                <a href="https://www.youtube.com/watch?v=example2" target="_blank" class="video-btn">Learn English</a>
+            </div>
+            <div class="resource-item">
+                <h3>Poltics Fundamentals</h3>
+                <p>Learn the fundamentals of physics, chemistry, and biology.</p>
+                <a href="science_fundamentals.pdf" download class="download-btn">Download PDF</a>
+                <a href="https://www.youtube.com/watch?v=example2" target="_blank" class="video-btn">Learn Poltics</a>
+            </div>
+            <div class="resource-item">
+                <h3>Poltics Fundamentals</h3>
+                <p>Learn the fundamentals of physics, chemistry, and biology.</p>
+                <a href="science_fundamentals.pdf" download class="download-btn">Download PDF</a>
+                <a href="https://www.youtube.com/watch?v=example2" target="_blank" class="video-btn">Learn Poltics</a>
+            </div>
+        </div>
+    </section>
+    <section class="resource-section mt--50">
+        <h2>Learning Science</h2>
+        <div class="resource-list">
+            <div class="resource-item">
+                <h3>English Basics</h3>
+                <p>A comprehensive guide to basic mathematics concepts.</p>
+                <a href="math_basics.pdf" download class="download-btn">Download PDF</a>
+                <a href="https://www.youtube.com/watch?v=example2" target="_blank" class="video-btn">Learn English</a>
+            </div>
+            <div class="resource-item">
+                <h3>Poltics Fundamentals</h3>
+                <p>Learn the fundamentals of physics, chemistry, and biology.</p>
+                <a href="science_fundamentals.pdf" download class="download-btn">Download PDF</a>
+                <a href="https://www.youtube.com/watch?v=example2" target="_blank" class="video-btn">Learn Poltics</a>
+            </div>
+        </div>
+    </section>
+
+
+    <div class="section-padding pt--50 pb--120"></div>  
+    <style>
+        .resource-section {
+            margin-bottom: 30px;
+        }
+
+        .resource-section h2 {
+            color: #150d1b;
+            border-bottom: 2px solid #5f26b9;
+            padding-bottom: 10px;
+        }
+
+        .resource-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .resource-item {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            flex: 1 1 calc(33.333% - 40px);
+            box-sizing: border-box;
+        }
+
+        .resource-item h3 {
+            margin-top: 0;
+            color: #080809;
+        }
+
+        .resource-item p {
+            margin: 10px 0;
+        }
+
+        .download-btn,
+        .video-btn,
+        .external-link {
+            display: inline-block;
+            padding: 10px 15px;
+            text-decoration: none;
+            color: white;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .download-btn {
+            background-color: #5f26b9;
+        }
+
+        .video-btn {
+            background-color: #662895;
+        }
+
+        .external-link {
+            background-color: #5f26b9;
+        }
+
+        h5 {
+            color: #131215;
+            font-size: 30px;
+        }
+    </style>
+</div>
+
+{% endblock content %}

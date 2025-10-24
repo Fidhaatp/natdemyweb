@@ -1,0 +1,188 @@
+{% extends 'web/partials/base.html' %}
+{% load static %}
+{% block content %}
+
+
+<!-- bread crumb area -->
+<div class="rts-bread-crumbarea-1 rts-section-gap bg_image">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb-main-wrapper">
+                    <h1 class="title">Our Career</h1>
+                    <!-- breadcrumb pagination area -->
+                    <div class="pagination-wrapper">
+                        <a href="{% url 'web:index' %}">Home</a>
+                        <i class="fa-regular fa-chevron-right"></i>
+                        <a class="active" href="">Career</a>
+                    </div>
+                    <!-- breadcrumb pagination area end -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- bread crumb area end -->
+
+
+<!-- up coming events area start -->
+<div class="up-coming-events rts-section-gap">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="title-area-center-style">
+                    <div class="pre-title">
+                        <img src="{% static 'web/images/banner/bulb.png' %}" alt="icon">
+                        <span>Our Career</span>
+                    </div>
+                    <h2 class="title">Explore Our Career</h2>
+                    <p class="post-title">You'll find something to spark your curiosity and enhance</p>
+                </div>
+            </div>
+        </div>  
+        <div class="row mt--50">
+            {% for career in careers %}
+            <div class="col-lg-12">
+                <!-- single up coming events -->
+                <div class="upcoming-events-main-wrapper-1 mt-2 mb-2">
+                    <!-- single -->
+                    <div class="single-upcoming-events">
+                        <div class="img-information">
+                            <a href="#" class="thumbnail">
+                                <img src="{{career.image.url}}" alt="events">
+                            </a>
+                            <div class="information">
+                                <div class="date-details">
+                                    <div class="date">
+                                        <i class="fa-thin fa-calendar-days"></i>
+                                        <p>{{career.date}}</p>
+                                    </div>
+                                    <div class="time">
+                                        <i class="fa-regular fa-clock"></i>
+                                        <p>{{career.time}}</p>
+                                    </div>
+                                    <div class="location">
+                                        <i class="fa-thin fa-location-dot"></i>
+                                        <p>{{career.location}}
+                                    </div>
+                                </div>
+                                <a href="#">
+                                    <h5 class="title">{{career.title}}
+                                </a>
+                            </div>
+                        </div>
+                        <button class="rts-btn btn-primary with-arrow custom-button" data-bs-toggle="modal"
+                            data-bs-target="#ticketFormModal">
+                            Get Ticket <i class="fa-light fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    <!-- single -->
+                </div>
+                <!-- single up coming events end -->
+            </div>
+            {% endfor %}
+
+
+            <!-- Modal -->
+            <div class="modal fade" id="ticketFormModal" tabindex="-1" aria-labelledby="ticketFormLabel"
+                aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content custom-modal">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="ticketFormLabel">Get Your Ticket</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form class="ajax reload contact-page-form" id="contactForm" method="POST">
+                                {% csrf_token %}
+                                <div class="mb-3">
+                                    {{ form.name }}
+                                </div>
+                                <div class="mb-3">
+                                    {{ form.email }}
+                                </div>
+                                <div class="mb-3">
+                                    {{ form.number }}
+                                </div>
+                                <div class="mb-3">
+                                    {{ form.course }}
+                                </div>
+                                <div class="mb-3">
+                                    {{ form.message }}
+                                </div>
+                                <button type="submit" class="btn custom-button">Submit</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<!-- up coming events area end -->
+
+<div class="section-padding pt--50 pb--120"></div>
+
+<style>
+    /* Center Modal */
+   
+</style>
+
+<link href="https://cdn.jsdelivr.net/npm/sweetalert2@11.5.1/dist/sweetalert2.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.5.1/dist/sweetalert2.all.min.js"></script>
+
+<script>
+    // Handling the form submission
+    const form = document.getElementById('contactForm');
+
+    form.addEventListener('submit', function (event) {
+        event.preventDefault(); // Prevent the form from submitting the traditional way
+
+        const formData = new FormData(form);
+
+        // Send the form data using AJAX
+        fetch("", {
+            method: "POST",
+            body: formData,
+            headers: {
+                "X-Requested-With": "XMLHttpRequest",  // Ensure the request is handled as AJAX
+            },
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === "true") {
+                    // Success
+                    Swal.fire({
+                        title: data.title,
+                        text: data.message,
+                        icon: "success",
+                        confirmButtonText: "OK",
+                    }).then(() => {
+                        // Optionally reset the form after successful submission
+                        form.reset();
+                    });
+                } else {
+                    // Form validation errors
+                    Swal.fire({
+                        title: data.title,
+                        text: data.message,
+                        icon: "error",
+                        confirmButtonText: "Try Again",
+                    });
+                }
+            })
+            .catch(error => {
+                // Handle unexpected errors
+                Swal.fire({
+                    title: "Error!",
+                    text: "Something went wrong. Please try again.",
+                    icon: "error",
+                    confirmButtonText: "OK",
+                });
+                console.error("Error:", error);
+            });
+    });
+</script>
+
+{% endblock content %}

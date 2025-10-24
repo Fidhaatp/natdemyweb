@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnCircle Preloader Demo - Ultimate</title>
+    <style>
+        /* Reset and enhanced base styles: Modern, performant */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8; /* Softer demo bg */
+            color: #2c3e50;
+            overflow: hidden; /* Lock scroll during load */
+        }
+
+        /* Preloader: Immersive overlay with dynamic bg animation */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at center, #667eea 0%, #764ba2 100%); /* Vibrant gradient bg */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            /* Layered acceleration */
+            transform: translateZ(0);
+            will-change: transform, opacity, filter;
+            transition: opacity 0.8s cubic-bezier(0.23, 1, 0.32, 1), filter 0.8s ease-out;
+        }
+
+        /* Dynamic bg particles: Subtle floating dots for energy */
+        #preloader::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+                radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+                radial-gradient(1px 1px at 90px 40px, #fff, transparent),
+                radial-gradient(1px 1px at 130px 80px, rgba(255,255,255,0.6), transparent),
+                /* Repeat pattern for coverage */
+                radial-gradient(2px 2px at 160px 30px, #fff, transparent);
+            background-repeat: repeat;
+            background-size: 200px 100px;
+            animation: float 20s linear infinite;
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            from { transform: translateY(0px) rotate(0deg); }
+            to { transform: translateY(-20px) rotate(360deg); }
+        }
+
+        /* Ring container: Larger, with glow and scale pulse */
+        .ring-container {
+            position: relative;
+            width: clamp(200px, 28vw, 280px);
+            height: clamp(200px, 28vw, 280px);
+            animation: 
+                rotate 5s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite,
+                pulse 2s ease-in-out infinite alternate; /* Dual animation for depth */
+            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3)) 
+                   drop-shadow(0 0 40px rgba(102, 126, 234, 0.2));
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg) scale(1); }
+            to { transform: rotate(360deg) scale(1); }
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3)); }
+            to { transform: scale(1.05); filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.5)); }
+        }
+
+        /* Animated ring stroke: Gradient, dashed, with shimmer */
+        .ring-stroke {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 85%;
+         
+           height: 85%;
+            transform: translate(-50%, -50%);
+            stroke: url(#gradient-ring); /* CSS gradient via SVG defs */
+            stroke-width: 3;
+            fill: none;
+            stroke-dasharray: 5 5;
+            stroke-linecap: round;
+            animation: 
+                dash-rotate 5s linear infinite,
+                shimmer 2s ease-in-out infinite alternate;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.2));
+        }
+
+        @keyframes dash-rotate {
+            0% { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: 10; }
+        }
+
+        @keyframes shimmer {
+            from { stroke-opacity: 0.7; }
+            to { stroke-opacity: 1; }
+        }
+
+        /* Ring elements: Enhanced positioning, with individual bobs and colors */
+        .ring-element {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: clamp(32px, 4.5vw, 40px);
+            height: clamp(32px, 4.5vw, 40px);
+            margin: calc(-0.5 * var(--icon-size)) 0 0 calc(-0.5 * var(--icon-size));
+            transform: 
+                rotate(var(--angle)) 
+                translateX(var(--radius)) 
+                rotate(calc(-1 * var(--angle)));
+            transform-origin: center;
+            animation: 
+                fadeIn 1s ease-out forwards,
+                bob 2s ease-in-out infinite 0.5s; /* Staggered bob for liveliness */
+            opacity: 0;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+        }
+
+        .ring-element:nth-child(1) { --angle: 0deg; --color: #ff6b6b; animation-delay: 0.1s, 0s; }
+        .ring-element:nth-child(2) { --angle: 60deg; --color: #4ecdc4; animation-delay: 0.2s, 0.2s; }
+        .ring-element:nth-child(3) { --angle: 120deg; --color: #45b7d1; animation-delay: 0.3s, 0.4s; }
+        .ring-element:nth-child(4) { --angle: 180deg; --color: #96ceb4; animation-delay: 0.4s, 0.6s; }
+        .ring-element:nth-child(5) { --angle: 240deg; --color: #feca57; animation-delay: 0.5s, 0.8s; }
+        .ring-element:nth-child(6) { --angle: 300deg; --color: #ff9ff3; animation-delay: 0.6s, 1s; }
+
+        @keyframes fadeIn {
+            to { 
+                opacity: 1; 
+                transform: 
+                    rotate(var(--angle)) 
+                    translateX(var(--radius)) 
+                    rotate(calc(-1 * var(--angle))) 
+                    scale(1.1); 
+            }
+        }
+
+        @keyframes bob {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+
+        /* Responsive vars */
+        .ring-container {
+            --radius: calc(clamp(200px, 28vw, 280px) * 0.42);
+            --icon-size: clamp(16px, 2.25vw, 20px);
+        }
+
+        /* Polished Icon SVGs: Themed colors, more expressive */
+        .human-icon svg { 
+            width: 100%; height: 100%; 
+            fill: none; stroke: var(--color, #667eea); stroke-width: 3; 
+            stroke-linecap: round; stroke-linejoin: round;
+        }
+
+        .arrow-icon svg { 
+            width: 100%; height: 100%; 
+            fill: none; stroke: var(--color, #4ecdc4); stroke-width: 3; 
+            stroke-linecap: round; stroke-linejoin: round;
+        }
+
+        .rupee-icon svg { 
+            width: 100%; height: 100%; 
+            fill: none; 
+        }
+
+        .rupee-icon text { 
+            fill: var(--color, #feca57); 
+            font-family: inherit; font-weight: 900; 
+            font-size: 28px; 
+            dominant-baseline: middle; text-anchor: middle;
+        }
+
+        .book-icon svg { 
+            width: 100%; height: 100%; 
+            fill: none; stroke: var(--color, #ff9ff3); stroke-width: 3; 
+            stroke-linecap: round; stroke-linejoin: round;
+        }
+
+        /* Center text: Breathing animation, multi-gradient */
+        .center-text {
+            text-align: center;
+            margin-top: clamp(24px, 6vw, 40px);
+            animation: 
+                slideUp 1.2s cubic-bezier(0.23, 1, 0.32, 1) 0.8s both,
+                breathe 3s ease-in-out infinite 1.5s; /* Delayed, rhythmic */
+            z-index: 1;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .center-text h1 {
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff 0%, #e8f4fd 50%, #fff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+            letter-spacing: -0.05em;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .center-text h1::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #fff, transparent);
+            animation: underline-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes underline-glow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .center-text p {
+            font-size: clamp(1rem, 3vw, 1.25rem);
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            line-height: 1.5;
+            letter-spacing: 0.025em;
+        }
+
+        /* Demo content: Energetic reveal with stagger */
+        .demo-content {
+            padding: clamp(2rem, 5vw, 3rem);
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        .demo-content.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .demo-content h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        /* Accessibility: Reduced motion, high contrast */
+        @media (prefers-reduced-motion: reduce) {
+            * { animation: none !important; transition: none !important; }
+            .ring-container { filter: none; }
+        }
+
+        @media (prefers-contrast: high) {
+            #preloader { background: #000 !important; }
+            .center-text h1 { background: none; -webkit-text-fill-color: #fff !important; }
+            .ring-stroke { stroke: #fff; stroke-width: 4; }
+        }
+
+        /* Mobile optimizations */
+        @media (max-width: 480px) {
+            .ring-container { --radius: calc(clamp(200px, 28vw, 280px) * 0.38); }
+            #preloader::before { background-size: 150px 75px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Ultimate Preloader: Immersive, accessible, vibrant -->
+    <div id="preloader" 
+         role="progressbar" 
+         aria-valuetext="Igniting LearnCircle..." 
+         aria-label="Loading LearnCircle with excitement"
+         aria-live="polite">
+        
+        <!-- SVG defs for gradient ring -->
+        <svg style="position: absolute; width: 0; height: 0;">
+            <defs>
+                <linearGradient id="gradient-ring" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#fff;stop-opacity:0.8" />
+                    <stop offset="50%" style="stop-color:#e8f4fd;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#fff;stop-opacity:0.8" />
+                </linearGradient>
+            </defs>
+        </svg>
+        
+        <!-- Shimmering ring stroke -->
+        <svg class="ring-stroke" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="42" />
+        </svg>
+        
+        <div class="ring-container">
+            <!-- Vibrant Human icon: Expressive pose -->
+            <div class="ring-element human-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="4" r="3.5" />
+                    <path d="M7.5 8v10a1.5 1.5 0 0 0 1.5 1.5h6a1.5 1.5 0 0 0 1.5-1.5V8" fill="none" stroke="currentColor" stroke-width="1.5" />
+                    <circle cx="10" cy="12" r="1" fill="currentColor" opacity="0.3" /> <!-- Button detail -->
+                    <path d="M9 10l-2 4M15 10l2 4M10 18l-1.5 3M14 18l1.5 3" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+            </div>
+            
+            <!-- Dynamic Arrow: With tail motion hint -->
+            <div class="ring-element arrow-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 12h15M12 3l9 9-9 9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrowhead)" />
+                    <defs><marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="currentColor" /></marker></defs>
+                </svg>
+            </div>
+            
+            <!-- Rupee: With currency flair -->
+            <div class="ring-element rupee-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <text x="12" y="15" font-size="22" font-weight="900">₹</text>
+                    <path d="M6 6h12M6 12h12M6 18h12" stroke="currentColor" stroke-width="1.5" opacity="0.7" />
+                    <circle cx="12" cy="12" r="1" fill="currentColor" />
+                </svg>
+            </div>
+            
+            <!-- Arrow -->
+            <div class="ring-element arrow-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 12h15M12 3l9 9-9 9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrowhead)" />
+                </svg>
+            </div>
+            
+            <!-- Book: Pages flipping subtly via animation -->
+            <div class="ring-element book-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <path d="M4 2h14a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" rx="1" />
+                    <path d="M4 4v16" stroke="currentColor" stroke-width="1" />
+                    <g class="pages"><line x1="6" y1="6" x2="18" y2="6" stroke="currentColor" stroke-width="1" opacity="0.8" /><line x1="6" y1="10" x2="18" y2="10" stroke="currentColor" stroke-width="1" opacity="0.6" /><line x1="6" y1="14" x2="18" y2="14" stroke="currentColor" stroke-width="1" opacity="0.4" /></g>
+                </svg>
+            </div>
+            
+            <!-- Arrow -->
+            <div class="ring-element arrow-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 12h15M12 3l9 9-9 9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrowhead)" />
+                </svg>
+            </div>
+        </div>
+        
+        <!-- Energized center text -->
+        <div class="center-text">
+            <h1>LearnCircle</h1>
+            <p>Refer, Earn & Grow Together</p>
+        </div>
+    </div>
+
+    <!-- Demo content: Post-load excitement -->
+    <main class="demo-content">
+        <h2>Welcome to LearnCircle</h2>
+        <p>This ultimate preloader bursts with vibrant gradients, floating particles, pulsing glows, bobbing icons, and breathing text—designed to captivate and energize users from the first load!</p>
+    </main>
+
+    <script>
+        // Ultimate hide: Coordinated exit with content burst
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            const content = document.querySelector('.demo-content');
+            
+            // Pre-exit animations
+            preloader.style.filter = 'blur(2px) brightness(0.8)';
+            preloader.style.opacity = '0';
+            
+            setTimeout(() => {
+                preloader.style.display = 'none';
+                content.classList.add('show');
+                document.body.style.overflow = 'auto'; // Unlock scroll
+                // ARIA finale
+                preloader.setAttribute('aria-valuetext', 'LearnCircle ignited—ready to grow!');
+            }, 800);
+        });
+
+        function raf(fn) { return requestAnimationFrame(fn); }
+    </script>
+</body>
+</html>

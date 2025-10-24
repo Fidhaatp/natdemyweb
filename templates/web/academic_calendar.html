@@ -1,0 +1,202 @@
+{% extends 'web/partials/base.html' %}
+{% load static %}
+{% block content %}
+
+
+<!-- bread crumb area -->
+<div class="rts-bread-crumbarea-1 rts-section-gap bg_image">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb-main-wrapper">
+                    <h1 class="title">Our academic calendar</h1>
+                    <!-- breadcrumb pagination area -->
+                    <div class="pagination-wrapper">
+                        <a href="{% url 'web:index' %}">Home</a>
+                        <i class="fa-regular fa-chevron-right"></i>
+                        <a class="active" href="">academic calendar</a>
+                    </div>
+                    <!-- breadcrumb pagination area end -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="section-padding pt--10 pb--50"></div>
+
+<!-- academic_calendar.html -->
+<div class="section_calender pt--50">
+    <div class="container">
+        <div class="calendar">
+            <h2>Academic Calendar - 2025</h2>
+
+            <div class="filter-buttons">
+                <h4>Categories:</h4>
+                {% for cat in categories %}
+                <a href="?category={{ cat.id }}" class="filter-btn {% if cat.id|stringformat:'s' == selected_category %}active{% endif %}">
+                    {{ cat.name }}
+                </a>
+                {% endfor %}
+            </div>
+            
+            <div class="filter-buttons">
+                <h4>Sub Categories:</h4>
+                {% for sub_cat in sub_categories %}
+                <a href="?category={{ selected_category }}&sub_category={{ sub_cat.id }}"
+                   class="filter-btn {% if sub_cat.id|stringformat:'s' == selected_sub_category %}active{% endif %}">
+                    {{ sub_cat.name }}
+                </a>
+                {% endfor %}
+            </div>
+            
+            <div class="table-container">
+                <div class="table-responsive">
+                    <table class="responsive-table">
+                        <thead>
+                            <tr>
+                                <th>Sl.No</th>
+                                <th>Event</th>
+                                <th>Month</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for event in events %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>  {# Auto-incrementing serial number #}
+                                <td>{{ event.event }}</td>
+                                <td>{{ event.month }}</td>
+                                <td>{{ event.details }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4">No events found.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            
+            <!-- <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Event</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for event in events %}
+                        <tr>
+                            <td>{{ event.date }}</td>
+                            <td>{{ event.event }}</td>
+                            <td>{{ event.details }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="3">No events found.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table> -->
+        </div>
+    </div>
+</div>
+
+<style>
+    .calendar {
+        background-color: white;
+        padding: 20px;
+        border: 1px solid rgb(219, 218, 218);
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        text-align: start;
+    }
+
+    .filter-buttons {
+        margin-bottom: 15px;
+    }
+
+    .filter-buttons h4 {
+        margin-bottom: 5px;
+    }
+
+    .filter-btn {
+        display: inline-block;
+        padding: 8px 12px;
+        margin: 5px;
+        text-decoration: none;
+        background: #eee;
+        color: black;
+        border-radius: 5px;
+    }
+
+    .filter-btn.active {
+        background: #5f26b9;
+        color: white;
+    }
+
+    /* Table container for proper responsiveness */
+    .table-container {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+    /* Ensures the table scrolls on small screens */
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+        display: block;
+    }
+
+    /* Basic table styling */
+    .responsive-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 600px;
+        /* Prevents shrinking */
+    }
+
+    /* Table headers and cells */
+    th,
+    td {
+        padding: 10px;
+        border-bottom: 1px solid #ddd;
+        text-align: left;
+        white-space: nowrap;
+        /* Prevents text wrapping */
+    }
+
+    /* Mobile-friendly adjustments */
+    @media screen and (max-width: 768px) {
+        .table-container {
+            overflow-x: auto;
+            display: block;
+        }
+
+        .table-responsive {
+            width: 100%;
+            display: block;
+            overflow-x: auto;
+        }
+
+        .responsive-table {
+            width: 100%;
+            display: block;
+            overflow-x: auto;
+        }
+
+        /* Reduce font size for mobile */
+        th,
+        td {
+            padding: 8px;
+            font-size: 14px;
+        }
+    }
+</style>
+
+<div class="section-padding pt--50 pb--120"></div>
+
+{% endblock content %}
