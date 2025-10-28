@@ -24852,8 +24852,8 @@ edit .quantity-edit button {
 
 .progress-wrap {
   position: fixed;
-  right: 30px;
-  bottom: 50px;
+  right: 80px;
+  bottom: 24px;
   height: 46px;
   width: 46px;
   cursor: pointer;

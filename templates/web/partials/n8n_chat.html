@@ -1,0 +1,115 @@
+<link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+
+<style>
+    :root {
+        --chat--color--primary: #360263;
+        --chat--color--primary-shade-50: #081d26;
+        --chat--color--primary--shade-100: #06171d;
+        --chat--color--secondary: #9ecf54;
+        --chat--color-secondary-shade-50: #8bc73e;
+        --chat--color-white: #ffffff;
+        --chat--color-light: #f2f4f8;
+        --chat--color-light-shade-50: #000000;
+        --chat--color-light-shade-100: #c2c5cc;
+        --chat--color-medium: #d2d4d9;
+        --chat--color-dark: #101330;
+        --chat--color-disabled: #777980;
+        --chat--color-typing: #ffffff;
+
+        --chat--spacing: 2.60rem;
+        --chat--border-radius: 0.85rem;
+        --chat--transition-duration: 0.5s;
+
+        --chat--window--width: 500px;
+        --chat--window--height: 600px;
+        --chat--window--bottom: 20px;
+        --chat--window--right: 20px;
+        --chat--window--z-index: 9999;
+
+        --chat--header-height: auto;
+        --chat--header--padding: 1rem;
+        --chat--header--background: var(--chat--color--primary);
+        --chat--header--color: var(--chat--color-light);
+        --chat--header--border-top: none;
+        --chat--header--border-bottom: none;
+        --chat--heading--font-size: 1.75em;
+        --chat--header--color: var(--chat--color-light);
+        --chat--subtitle--font-size: inherit;
+        --chat--subtitle--line-height: 0.75rem;
+
+        --chat--textarea--height: 50px;
+
+        --chat--message--font-size: 1rem;
+        --chat--message--padding: 1rem;
+        --chat--message--border-radius: var(--chat--border-radius);
+        --chat--message-line-height: 1.25;
+        --chat--message--bot--background: var(--chat--color--secondary);
+        --chat--message--bot--color: var(--chat--color--white);
+        --chat--message--bot--border: none;
+        --chat--message--user--background: var(--chat--color--primary);
+        --chat--message--user--color: var(--chat--color-typing);
+        --chat--message--user--border: none;
+        --chat--message--pre--background: rgba(0, 0, 0, 0.05);
+
+        --chat--toggle--background: var(--chat--color--secondary);
+        --chat--toggle--hover--background: var(--chat--color-secondary-shade-50);
+        --chat--toggle--active--background: var(--chat--color-secondary-shade-50);
+        --chat--toggle--color: var(--chat--color-white);
+        --chat--toggle--size: 50px;
+    }
+
+    .chat-message p {
+        color: #ffff !important;
+        word-wrap: break-word;
+    }
+
+    .chat-message-markdown ul li,
+    .chat-message-markdown ol li {
+        margin-bottom: .5rem;
+        color: #ffff !important;
+        font-weight: bold;
+    }
+
+    .chat-header h1 {
+        /* Removes the space *below* the title */
+        margin-bottom: 0px !important;
+    }
+
+    .chat-header p {
+        /* Reduces the space *above* the subtitle */
+        margin-top: 0px !important;
+    }
+</style>
+
+<script type="module">
+    import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+    createChat({
+        webhookUrl: 'https://n8n.srv1082521.hstgr.cloud/webhook/ac00bfe6-4312-4753-a3d6-53a3391ba1fa/chat',
+        webhookConfig: {
+            method: 'POST',
+            headers: {}
+        },
+        target: '#n8n-chat',
+        mode: 'window',
+        chatInputKey: 'chatInput',
+        chatSessionKey: 'sessionId',
+        loadPreviousSession: true,
+        metadata: {},
+        showWelcomeScreen: false,
+        defaultLanguage: 'en',
+        initialMessages: [
+            'How can I assist you today?'
+        ],
+        i18n: {
+            en: {
+                title: 'Natdemy Assistant',
+                subtitle: "here to help you 24/7.",
+                footer: '',
+                getStarted: 'New Conversation',
+                inputPlaceholder: 'Type here...',
+            },
+        },
+        enableStreaming: false,
+    });
+</script>
